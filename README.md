@@ -70,7 +70,7 @@ and publishes them to GitHub Pages. Progress is shown in the repository's **Acti
   names, moved inline CSS/JS into files, removed unused files and five unused libraries
 - **Bug fixes:** removed the repeated "already declared" console error from the typing animation,
   fixed sideways scrolling on phones, the phone menu now closes after a link is tapped,
-  replaced a broken external blog image with a local one
+  replaced an unreliable external placeholder blog image with a local one
 - **Performance:** photos compressed to WebP with JPG/PNG fallbacks (about 2.8 MB less to download),
   deferred scripts, only the font weights in use, jQuery upgraded to 3.8
 - **Accessibility:** alt text for photos, decorative titles hidden from screen readers
