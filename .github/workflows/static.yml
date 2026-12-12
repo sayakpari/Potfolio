@@ -33,11 +33,18 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Collect site files
+        # Publish only the website, not README, .gitignore or .github.
+        # (The README screenshot is not used by the site, so it is left out.)
+        run: |
+          mkdir _site
+          cp index.html 404.html favicon.svg robots.txt sitemap.xml _site/
+          cp -r assets _site/
+          rm -f _site/assets/images/screenshot.png
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
-          path: '.'
+          path: '_site'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
