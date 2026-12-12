@@ -1,18 +1,17 @@
- // Footer: always show the current year.
+// Footer: always show the current year.
 var currentYearElement = document.getElementById('current-year');
 if (currentYearElement) {
 	currentYearElement.textContent = new Date().getFullYear();
 }
 
- AOS.init({
- 	duration: 800,
- 	easing: 'slide'
- });
+AOS.init({
+	duration: 800,
+	easing: 'slide'
+});
 
 (function($) {
 
 	"use strict";
-
 
 
 	var fullHeight = function() {
@@ -37,7 +36,6 @@ if (currentYearElement) {
 
 	// Scrollax
    $.Scrollax();
-
 
 
    // Burger Menu
@@ -67,13 +65,9 @@ if (currentYearElement) {
 		$(document).on('click', '#ftco-nav a[href^="#"]', function (event) {
 	    event.preventDefault();
 
-	    var href = $.attr(this, 'href');
-
 	    $('html, body').animate({
 	        scrollTop: $($.attr(this, 'href')).offset().top - 70
-	    }, 500, function() {
-	    	// window.location.hash = href;
-	    });
+	    }, 500);
 		});
 
 	};
@@ -108,27 +102,16 @@ if (currentYearElement) {
 
 	$('nav .dropdown').hover(function(){
 		var $this = $(this);
-		// 	 timer;
-		// clearTimeout(timer);
 		$this.addClass('show');
 		$this.find('> a').attr('aria-expanded', true);
-		// $this.find('.dropdown-menu').addClass('animated-fast fadeInUp show');
 		$this.find('.dropdown-menu').addClass('show');
 	}, function(){
 		var $this = $(this);
-			// timer;
-		// timer = setTimeout(function(){
 			$this.removeClass('show');
 			$this.find('> a').attr('aria-expanded', false);
-			// $this.find('.dropdown-menu').removeClass('animated-fast fadeInUp show');
 			$this.find('.dropdown-menu').removeClass('show');
-		// }, 100);
 	});
 
-
-	$('#dropdown04').on('show.bs.dropdown', function () {
-	  console.log('show');
-	});
 
 	// scroll
 	var scrollWindow = function() {
@@ -173,7 +156,6 @@ if (currentYearElement) {
 	
 
 
-
 	var contentWayPoint = function() {
 		var i = 0;
 		$('.ftco-animate').waypoint( function( direction ) {
@@ -209,10 +191,6 @@ if (currentYearElement) {
 		} , { offset: '95%' } );
 	};
 	contentWayPoint();
-
-
-
-
 
 
 })(jQuery);
