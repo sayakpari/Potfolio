@@ -65,6 +65,14 @@ AOS.init({
 		$(document).on('click', '#ftco-nav a[href^="#"]', function (event) {
 	    event.preventDefault();
 
+	    // Phones: close the open menu first, so it does not stay over the page
+	    // and its height does not push the scroll past the section.
+	    var $menu = $('#ftco-nav');
+	    if ($menu.hasClass('show')) {
+	        $menu.removeClass('show');
+	        $('.js-fh5co-nav-toggle').removeClass('active').addClass('collapsed').attr('aria-expanded', 'false');
+	    }
+
 	    $('html, body').animate({
 	        scrollTop: $($.attr(this, 'href')).offset().top - 70
 	    }, 500);
