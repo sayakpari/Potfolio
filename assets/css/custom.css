@@ -110,3 +110,11 @@
   font-size: 0.95rem;
   color: #666;
 }
+
+/* ===== HERO: reserve its height before the carousel script runs =====
+   The carousel is hidden (0px tall) until main.js starts it, which made the
+   whole page jump down on load (layout shift). 750px is the slider height set
+   in style.css (.owl-carousel.home-slider), so the finished look is unchanged. */
+#home-section {
+  min-height: 750px;
+}
