@@ -1,0 +1,13 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Tools and editors
+node_modules/
+.vscode/
+.idea/
+*.log
+
+# Secrets: never commit
+.env
