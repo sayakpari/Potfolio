@@ -1,3 +1,9 @@
+ // Footer: always show the current year.
+var currentYearElement = document.getElementById('current-year');
+if (currentYearElement) {
+	currentYearElement.textContent = new Date().getFullYear();
+}
+
  AOS.init({
  	duration: 800,
  	easing: 'slide'
