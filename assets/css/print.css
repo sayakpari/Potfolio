@@ -22,7 +22,7 @@ html, body {
 
 /* Hide everything that only makes sense on screen */
 #ftco-navbar, #scroll-progress, .skip-link, #ftco-loader,
-.btn, button, .nav-resume, .project-filters, .cmdk-hint-line,
+.btn, button, .project-filters, .cmdk-hint-line,
 .chat-fab, .chat-panel, .sp-toast, dialog,
 #section-counter, #google-form-cta, .ftco-footer-social,
 .typing-animation, .status-dot, .heading-section h1.big,
@@ -35,7 +35,7 @@ noscript { display: none !important; }
 
 /* Looking-for band and skills timeline: plain and compact */
 .looking-for-band { border: 0 !important; }
-.looking-for { min-height: 0 !important; padding: 0 0 6pt !important; gap: 4pt 8pt !important; }
+.looking-for { min-height: 0 !important; padding: 0 0 6pt !important; justify-content: flex-start !important; gap: 4pt 8pt !important; }
 .stack-dot, .stack-row::before, .stack-sep { display: none !important; }
 .stack-row { padding: 3pt 0 !important; gap: 10pt !important; }
 .stack-layer { flex: 0 0 90pt !important; }

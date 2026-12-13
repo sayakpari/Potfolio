@@ -152,7 +152,7 @@
     if (has(site.formspreeId)) show($('#contact-form-wrap'));
   }
 
-  /* ---------- looking-for band (full width, under the hero) ---------- */
+  /* ---------- looking-for capsule (under the hero) ---------- */
 
   function renderLookingFor() {
     var box = $('#looking-for');
@@ -161,7 +161,7 @@
       P.lookingFor.filter(has).map(function (r, i) {
         return el('li', { class: 'lf-pill', style: '--i:' + i, text: r });
       }));
-    box.appendChild(el('div', { class: 'container' }, [
+    box.appendChild(
       el('div', { class: 'looking-for' }, [
         el('span', { class: 'lf-label' }, [el('span', { class: 'icon-briefcase', 'aria-hidden': 'true' }), ' Looking for']),
         pills,
@@ -173,8 +173,7 @@
             el('span', { text: 'Open to relocate anywhere in India' })
           ])
         ])
-      ])
-    ]));
+      ]));
     show(box);
   }
 

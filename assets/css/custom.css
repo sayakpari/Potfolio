@@ -77,27 +77,6 @@ textarea:focus-visible,
   }
 }
 
-/* "Resume ↓" pill: last item of the menu (bottom of the menu on phones) */
-.nav-resume {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-left: 14px;
-  padding: 6px 18px;
-  min-height: 38px;
-  border-radius: 40px;
-  background: var(--yellow);
-  color: #000 !important;
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: background .2s ease, transform .2s ease;
-}
-.nav-resume:hover, .nav-resume:focus-visible { background: #fff; color: #000; }
-@media (max-width: 991.98px) {
-  .nav-resume { margin: 4px 0 18px; min-height: 44px; padding: 8px 22px; }
-}
-
 /* ======================================
    HERO
 ====================================== */
@@ -227,15 +206,16 @@ textarea:focus-visible,
 .pill-small { padding: 1px 10px; font-size: 11px; letter-spacing: .5px; }
 
 /* ======================================
-   LOOKING-FOR BAND (full width, under the hero)
+   LOOKING-FOR CAPSULE (inside .container, under the hero)
 ====================================== */
+.looking-for-wrap { position: relative; z-index: 2; }
 .looking-for-band {
-  position: relative;
-  z-index: 2;
+  margin-top: 30px;
+  border: 1px solid rgba(255, 189, 57, .25);
+  border-radius: 24px;              /* several lines: softly rounded corners */
   background-color: #0b0b0b;
   background-image: repeating-linear-gradient(135deg, rgba(255, 189, 57, .03) 0 6px, transparent 6px 12px);
-  border-top: 1px solid rgba(255, 189, 57, .25);
-  border-bottom: 1px solid rgba(255, 189, 57, .25);
+  overflow: hidden;
 }
 .looking-for {
   display: flex;
@@ -243,7 +223,7 @@ textarea:focus-visible,
   flex-wrap: wrap;
   gap: 10px 18px;
   min-height: 70px;
-  padding: 14px 0;
+  padding: 16px 28px;
 }
 .lf-label {
   display: inline-flex;
@@ -275,22 +255,19 @@ textarea:focus-visible,
 /* Pills fade/slide in one after another the first time the band is seen (features.js adds .is-in) */
 .reveal-ready .lf-pill { opacity: 0; transform: translateX(-10px); }
 .reveal-ready.is-in .lf-pill { opacity: 1; transform: none; transition-delay: 0s, 0s, calc(var(--i, 0) * 60ms), calc(var(--i, 0) * 60ms); }
-/* Wide screens: one line. The band is full width, so its content may use a little more
-   room than the 1140px page container (5 pills + label + note do not fit in 1110px). */
-@media (min-width: 1280px) {
-  .looking-for-band .container { max-width: 1320px; }
-  .looking-for { flex-wrap: nowrap; gap: 14px; }
+/* Wide screens: a full pill shape. Label + 5 pills fit on the first line and the note sits
+   centred on the second, so nothing comes near the round ends. */
+@media (min-width: 1200px) {
+  .looking-for-band { border-radius: 999px; }
+  .looking-for { justify-content: center; gap: 10px 14px; padding: 16px 28px; }
   .lf-pills { flex-wrap: nowrap; gap: 6px; }
-  .lf-pill { font-size: 12px; padding: 2px 11px; }
-  .lf-note { font-size: 12px; line-height: 1.45; white-space: nowrap; }
-  .lf-note-text > span { display: block; }
-  .lf-note-text > .lf-note-sep { display: none; }
+  .lf-note { margin-left: 0; }
 }
 @media (max-width: 991.98px) {
   .lf-note { margin-left: 0; }
 }
 @media (max-width: 575.98px) {
-  .looking-for { gap: 10px 12px; padding: 18px 0; }
+  .looking-for { gap: 10px 12px; padding: 18px 28px; }
   .lf-pills { gap: 6px; }
   .lf-pill { font-size: 12px; padding: 3px 10px; }
 }
@@ -872,7 +849,6 @@ textarea:focus-visible,
   .resume-wrap:hover { transform: none !important; }
   .ftco-animate { opacity: 1 !important; visibility: visible !important; animation: none !important; }
   .reveal-ready .lf-pill, .reveal-ready .stack-row { opacity: 1; transform: none; transition: none; }
-  .nav-resume { transition: none; }
   html { scroll-behavior: auto; }
 }
 
