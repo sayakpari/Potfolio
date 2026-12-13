@@ -73,7 +73,9 @@
 	  
     <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar ftco-navbar-light site-navbar-target" id="ftco-navbar">
 	    <div class="container">
-	      <a class="navbar-brand" href="index.html">Sayak Pari</a>
+	      <a class="navbar-brand d-flex align-items-center" href="#home-section" aria-label="Sayak Pari, home">
+	        <img src="assets/images/logo.svg" alt="" width="36" height="36" class="nav-logo"> <span>Sayak Pari</span>
+	      </a>
 	      <button class="navbar-toggler js-fh5co-nav-toggle fh5co-nav-toggle" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
 	        <span class="oi oi-menu"></span> Menu
 	      </button>
@@ -328,24 +330,24 @@
 		<br>
 		
 			<div class="row">
-    			<div class="col-md-6">
-    				<div class="resume-wrap ftco-animate">
+    			<div class="col-md-4 d-flex">
+    				<div class="resume-wrap ftco-animate w-100">
     					<span class="date">2021–2025</span>
     					<h2>B.Tech in Computer Science and Business Systems (CSBS)</h2>
     					<span class="position">Netaji Subhash Engineering College, Kolkata</span>
     				</div>
     			</div>
 
-    			<div class="col-md-6">
-    				<div class="resume-wrap ftco-animate">
+    			<div class="col-md-4 d-flex">
+    				<div class="resume-wrap ftco-animate w-100">
     					<span class="date">2019–2021</span>
     					<h2>Higher Secondary (Class 12)</h2>
     					<span class="position">Rangamati Kironmoyee High School</span>
     				</div>
 				</div>
 
-    			<div class="col-md-6">
-    				<div class="resume-wrap ftco-animate">
+    			<div class="col-md-4 d-flex">
+    				<div class="resume-wrap ftco-animate w-100">
     					<span class="date">2019</span>
     					<h2>Secondary (Class 10)</h2>
     					<span class="position">Gama Chakai A K Vidyapith</span>
@@ -358,6 +360,8 @@
     				<p><a href="assets/docs/sayak-pari-resume.pdf" target="_blank" rel="noopener" class="btn btn-primary py-4 px-5">Download Resume</a></p>
     			</div>
     		</div>
+
+    		<div class="underline mt-5"></div>
         </section>
     	</div>
     </section>
@@ -375,64 +379,77 @@
         </div>
 
         <!-- PROJECT CARDS: to add a project, copy one "col-lg-4" block below and edit its text and links. -->
-        <div class="row">
+        <div class="row align-items-start">
 
           <!-- Project 1: JobTrack -->
           <div class="col-lg-4 d-flex ftco-animate">
-            <div class="resume-wrap align-self-stretch">
+            <div class="resume-wrap w-100">
               <span class="date">Completed</span>
               <h2>JobTrack</h2>
               <span class="position">React &middot; Vite &middot; Node.js &middot; Express &middot; MongoDB Atlas &middot; Tailwind CSS</span>
-              <p class="mt-4">A full-stack MERN application to track and manage job applications.</p>
-              <ul>
-                <li>Add, edit and delete job applications</li>
-                <li>Track status: Applied, Interview, Rejected, Selected</li>
-                <li>Filters plus a dashboard with status and monthly charts</li>
-                <li>REST API with request validation, Helmet and rate limiting, covered by automated API tests</li>
-                <li>Deployed: frontend on Vercel, backend on Render</li>
-              </ul>
-              <p class="mb-0"><a href="https://github.com/sayakpari/JobTrack" target="_blank" rel="noopener" class="btn btn-primary py-2 px-3">View on GitHub →</a></p>
+              <p class="mt-4 mb-0"><button type="button" class="btn btn-white btn-outline-white py-2 px-3 project-toggle" data-toggle="collapse" data-target="#project-1-details" aria-expanded="false" aria-controls="project-1-details">Read more ↓</button></p>
+              <div class="collapse" id="project-1-details">
+                <p class="mt-4">A full-stack MERN application to track and manage job applications.</p>
+                <ul>
+                  <li>Add, edit and delete job applications</li>
+                  <li>Track status: Applied, Interview, Rejected, Selected</li>
+                  <li>Filters plus a dashboard with status and monthly charts</li>
+                  <li>REST API with request validation, Helmet and rate limiting, covered by automated API tests</li>
+                  <li>Deployed: frontend on Vercel, backend on Render</li>
+                </ul>
+                <p class="mb-0"><a href="https://github.com/sayakpari/JobTrack" target="_blank" rel="noopener" class="btn btn-primary py-2 px-3">View on GitHub →</a></p>
+              </div>
             </div>
           </div>
 
           <!-- Project 2: Smart Campus -->
           <div class="col-lg-4 d-flex ftco-animate">
-            <div class="resume-wrap align-self-stretch">
+            <div class="resume-wrap w-100">
               <span class="date">Completed</span>
               <h2>Smart Campus</h2>
               <span class="position">React &middot; Node.js &middot; Express &middot; MongoDB &middot; JWT</span>
-              <p class="mt-4">A MERN University Management System with one secure portal for admins, teachers and students.</p>
-              <ul>
-                <li>Role-based dashboards and access control</li>
-                <li>Secure login with JWT, rotating refresh tokens and rate limiting</li>
-                <li>Departments, courses, enrollment, attendance, exams and results</li>
-                <li>Announcements, notifications and CSV reports</li>
-                <li>115 backend + 17 frontend automated tests</li>
-              </ul>
-              <p class="mb-0">Source code and live demo coming soon.</p>
+              <p class="mt-4 mb-0"><button type="button" class="btn btn-white btn-outline-white py-2 px-3 project-toggle" data-toggle="collapse" data-target="#project-2-details" aria-expanded="false" aria-controls="project-2-details">Read more ↓</button></p>
+              <div class="collapse" id="project-2-details">
+                <p class="mt-4">A MERN University Management System with one secure portal for admins, teachers and students.</p>
+                <ul>
+                  <li>Role-based dashboards and access control</li>
+                  <li>Secure login with JWT, rotating refresh tokens and rate limiting</li>
+                  <li>Departments, courses, enrollment, attendance, exams and results</li>
+                  <li>Announcements, notifications and CSV reports</li>
+                  <li>115 backend + 17 frontend automated tests</li>
+                </ul>
+                <p class="mb-0">Source code and live demo coming soon.</p>
+              </div>
             </div>
           </div>
 
           <!-- Project 3: AI Invoice Manager -->
           <div class="col-lg-4 d-flex ftco-animate">
-            <div class="resume-wrap align-self-stretch">
+            <div class="resume-wrap w-100">
               <span class="date">In Progress</span>
               <h2>AI Invoice Manager</h2>
               <span class="position">React &middot; Node.js &middot; Express &middot; MongoDB &middot; Python &middot; FastAPI &middot; Gemini</span>
-              <p class="mt-4">An AI-powered invoice platform for Indian small businesses: upload supplier invoices, extract data with AI, check GST and track payments.</p>
-              <ul>
-                <li>AI extraction pipeline: Gemini vision, PDF text parsing, OCR fallback</li>
-                <li>GST arithmetic, GSTIN checks, duplicate detection, payment tracking</li>
-                <li>Chat assistant that answers questions from invoice data (hybrid RAG)</li>
-                <li>Backend API and Python AI service built and tested; React frontend in progress</li>
-              </ul>
-              <p class="mb-0">Source code coming soon.</p>
+              <p class="mt-4 mb-0"><button type="button" class="btn btn-white btn-outline-white py-2 px-3 project-toggle" data-toggle="collapse" data-target="#project-3-details" aria-expanded="false" aria-controls="project-3-details">Read more ↓</button></p>
+              <div class="collapse" id="project-3-details">
+                <p class="mt-4">An AI-powered invoice platform for Indian small businesses: upload supplier invoices, extract data with AI, check GST and track payments.</p>
+                <ul>
+                  <li>AI extraction pipeline: Gemini vision, PDF text parsing, OCR fallback</li>
+                  <li>GST arithmetic, GSTIN checks, duplicate detection, payment tracking</li>
+                  <li>Chat assistant that answers questions from invoice data (hybrid RAG)</li>
+                  <li>Backend API and Python AI service built and tested; React frontend in progress</li>
+                </ul>
+                <p class="mb-0">Source code coming soon.</p>
+              </div>
             </div>
           </div>
 
         </div>
       </div>
     </section>
+
+    <div class="container">
+      <div class="underline"></div>
+    </div>
 
     <section class="ftco-section" id="blogs-section">
       <div class="container">
@@ -473,7 +490,7 @@
       <p>
         <a href="https://medium.com/@sayakpari/the-paper-that-created-modern-ai-and-why-im-starting-here-8f60c0246534" target="_blank" rel="noopener"
            class="btn btn-primary py-2 px-3">
-           Read Full Blog →
+           Read on Medium →
         </a>
       </p>
     </div>
@@ -483,8 +500,12 @@
         </div>
 
         <div class="row justify-content-center mt-5">
-          <div class="col-md-6 text-center ftco-animate">
-            <p><a href="https://medium.com/@sayakpari" target="_blank" rel="noopener" class="btn btn-primary py-3 px-5">View All Blogs on Medium →</a></p>
+          <div class="col-md-10 text-center ftco-animate">
+            <div class="d-flex flex-wrap justify-content-center">
+              <a href="https://medium.com/@sayakpari" target="_blank" rel="noopener" class="btn btn-primary py-3 px-5 m-2">View All Blogs on Medium →</a>
+              <!-- Replace with exact newsletter URL -->
+              <a href="https://www.linkedin.com/in/sayakpari/recent-activity/newsletter/" target="_blank" rel="noopener" class="btn btn-white btn-outline-white py-3 px-5 m-2">Read &ldquo;Attention to AI&rdquo; on LinkedIn →</a>
+            </div>
           </div>
         </div>
       </div>
@@ -598,6 +619,7 @@
   
   <script src="assets/js/typing-animation.js" defer></script>
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/project-toggle.js" defer></script>
     
   </body>
 </html>

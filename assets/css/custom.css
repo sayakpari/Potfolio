@@ -118,3 +118,32 @@
 #home-section {
   min-height: 750px;
 }
+
+/* ===== NAVBAR LOGO ===== */
+.nav-logo {
+  margin-right: 10px;
+  transition: transform .3s ease;
+}
+.navbar-brand:hover .nav-logo {
+  transform: rotate(-8deg) scale(1.05);
+}
+/* Same size in the shrunk "scrolled" navbar */
+.ftco-navbar-light.scrolled .nav-logo {
+  width: 36px;
+  height: 36px;
+}
+@media (max-width: 575.98px) {
+  .nav-logo,
+  .ftco-navbar-light.scrolled .nav-logo {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* ===== PROJECT CARDS ===== */
+#project-section .resume-wrap {
+  margin-bottom: 30px;
+}
+.project-toggle {
+  font-size: 12px;
+}
