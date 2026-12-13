@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Pari;Sayak;;;
+FN:Sayak Pari
+TITLE:Software Developer | MERN Stack & AI
+EMAIL;TYPE=INTERNET:sayakpari@gmail.com
+URL:https://sayakpari.github.io/Potfolio/
+item1.URL:https://www.linkedin.com/in/sayakpari
+item1.X-ABLabel:LinkedIn
+ADR;TYPE=HOME:;;;Hyderabad;Telangana;;India
+END:VCARD

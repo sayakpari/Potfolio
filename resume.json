@@ -1,0 +1,165 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Sayak Pari",
+    "label": "Software Developer | MERN Stack & AI",
+    "image": "https://sayakpari.github.io/Potfolio/assets/images/profile-hero.png",
+    "email": "sayakpari@gmail.com",
+    "url": "https://sayakpari.github.io/Potfolio/",
+    "summary": "Software Developer | MERN Stack & AI. 2 completed full-stack MERN projects, 1 AI project in progress. 132 automated tests written for Smart Campus. Secure APIs: JWT with refresh tokens, role-based access, rate limiting. Immediate joiner, open to relocate anywhere in India.",
+    "location": {
+      "city": "Hyderabad",
+      "region": "Telangana",
+      "countryCode": "IN"
+    },
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "username": "sayakpari",
+        "url": "https://www.linkedin.com/in/sayakpari"
+      },
+      {
+        "network": "GitHub",
+        "username": "sayakpari",
+        "url": "https://github.com/sayakpari"
+      },
+      {
+        "network": "Medium",
+        "username": "sayakpari",
+        "url": "https://medium.com/@sayakpari"
+      }
+    ]
+  },
+  "work": [],
+  "education": [
+    {
+      "institution": "Netaji Subhash Engineering College, Kolkata",
+      "area": "B.Tech in Computer Science and Business Systems (CSBS)",
+      "startDate": "2021",
+      "endDate": "2025"
+    },
+    {
+      "institution": "Rangamati Kironmoyee High School",
+      "area": "Higher Secondary (Class 12)",
+      "startDate": "2019",
+      "endDate": "2021"
+    },
+    {
+      "institution": "Gama Chakai A K Vidyapith",
+      "area": "Secondary (Class 10)",
+      "endDate": "2019"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Languages",
+      "keywords": [
+        "Java",
+        "JavaScript (ES6+)",
+        "Python (learning)",
+        "C",
+        "SQL"
+      ]
+    },
+    {
+      "name": "Frontend",
+      "keywords": [
+        "React + Vite",
+        "HTML, CSS, Tailwind, Bootstrap"
+      ]
+    },
+    {
+      "name": "Backend",
+      "keywords": [
+        "Node.js + Express",
+        "REST APIs, JWT, role-based access",
+        "FastAPI (learning)"
+      ]
+    },
+    {
+      "name": "Databases",
+      "keywords": [
+        "MongoDB + Mongoose + Atlas",
+        "MySQL"
+      ]
+    },
+    {
+      "name": "AI",
+      "keywords": [
+        "Gemini API, RAG, OCR (learning)"
+      ]
+    },
+    {
+      "name": "Testing & Tools",
+      "keywords": [
+        "Jest + Supertest",
+        "Git, GitHub, GitHub Actions, Postman, JIRA",
+        "Vercel, Render, GitHub Pages"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "JobTrack",
+      "description": "A full-stack MERN application to track and manage job applications. Status: Completed.",
+      "highlights": [
+        "Add, edit and delete job applications",
+        "Track status: Applied, Interview, Rejected, Selected",
+        "Filters plus a dashboard with status and monthly charts",
+        "REST API with request validation, Helmet and rate limiting, covered by automated API tests",
+        "Deployed: frontend on Vercel, backend on Render"
+      ],
+      "keywords": [
+        "React",
+        "Vite",
+        "Node.js",
+        "Express",
+        "MongoDB Atlas",
+        "Tailwind CSS"
+      ],
+      "url": "https://github.com/sayakpari/JobTrack"
+    },
+    {
+      "name": "Smart Campus",
+      "description": "A MERN University Management System with one secure portal for admins, teachers and students. Status: Completed.",
+      "highlights": [
+        "Role-based dashboards and access control",
+        "Secure login with JWT, rotating refresh tokens and rate limiting",
+        "Departments, courses, enrollment, attendance, exams and results",
+        "Announcements, notifications and CSV reports",
+        "115 backend + 17 frontend automated tests"
+      ],
+      "keywords": [
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "JWT"
+      ]
+    },
+    {
+      "name": "AI Invoice Manager",
+      "description": "An AI-powered invoice platform for Indian small businesses: upload supplier invoices, extract data with AI, check GST and track payments. Status: In Progress.",
+      "highlights": [
+        "AI extraction pipeline: Gemini vision, PDF text parsing, OCR fallback",
+        "GST arithmetic, GSTIN checks, duplicate detection, payment tracking",
+        "Chat assistant that answers questions from invoice data (hybrid RAG)",
+        "Backend API and Python AI service built and tested; React frontend in progress"
+      ],
+      "keywords": [
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Python",
+        "FastAPI",
+        "Gemini"
+      ]
+    }
+  ],
+  "meta": {
+    "canonical": "https://sayakpari.github.io/Potfolio/resume.json",
+    "version": "v1.0.0",
+    "lastModified": "2026-12-13T07:43:46"
+  }
+}
