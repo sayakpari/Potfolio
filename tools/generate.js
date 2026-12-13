@@ -30,8 +30,14 @@ function loadData() {
   try {
     vm.runInNewContext(code, sandbox, { filename: file });
   } catch (err) {
+    // Node puts "file:LINE" on the first line of the stack for syntax errors.
+    const m = String(err.stack || '').match(/site-data\.js:(\d+)/);
     console.error('\n✖ assets/data/site-data.js has a mistake, so nothing was generated.');
-    console.error('  ' + err.message);
+    console.error('  ' + err.message + (m ? '  (near line ' + m[1] + ')' : ''));
+    if (m) {
+      const lines = code.split(/\r?\n/), n = Number(m[1]);
+      for (let i = Math.max(1, n - 2); i <= Math.min(lines.length, n); i++) console.error('  ' + String(i).padStart(4) + ' | ' + lines[i - 1]);
+    }
     console.error('  Common causes: a missing comma between items, or a missing quote.\n');
     process.exit(1);
   }
