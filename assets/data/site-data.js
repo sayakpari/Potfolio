@@ -165,5 +165,7 @@ window.SITE_DATA = {
 
   certifications: [],   // ONLY real ones: { name: "", issuer: "", year: "", url: "" }
   recommendations: [],  // ONLY real ones: { quote: "", name: "", role: "", url: "" }
-  lighthouse: {}        // ONLY from a real run: { performance: 95, accessibility: 100, bestPractices: 100, seo: 100 }
+  // Measured 13 Dec 2026: Lighthouse 13.8, mobile, median of 3 runs. Re-check on the live site
+  // (https://pagespeed.web.dev) and update, or set back to {} to hide the badges.
+  lighthouse: { performance: 90, accessibility: 100, bestPractices: 100, seo: 100 }
 };
