@@ -1,125 +1,62 @@
 /* Site-specific styles for Sayak Pari's portfolio.
-   Loaded right after assets/css/style.css (the Clark theme), so these rules win when both match. */
+   Loaded right after assets/css/style.css (the Clark theme), so these rules win when both match.
+   Colours: black #000, yellow #ffbd39, text grey #999, card rgba(255,255,255,.1).
+   One extra colour, green #3ddc84, is used ONLY for "available" status dots. */
 
-/*======================================
-//--//-->   ABOUT
-======================================*/
-
-.about-mf .box-shadow-full {
-  padding-top: 4rem;
-  padding-bottom: 4rem;
+:root {
+  --yellow: #ffbd39;
+  --green: #3ddc84;
+  --card: rgba(255, 255, 255, 0.1);
+  --line: rgba(255, 255, 255, 0.14);
 }
-
-.about-mf .about-img {
-  margin-bottom: 2rem;
-}
-
-.about-mf .about-img img {
-  margin-left: 10px;
-}
-
-
-.skill-mf .progress {
-  /* background-color: #cde1f8; */
-  margin: .5rem 0 1.2rem 0;
-  border-radius: 0;
-  height: .7rem;
-}
-
-.skill-mf .progress .progress-bar {
-  height: .7rem;
-  background-color: #ffbd39;
-}
-
-
-/* Animation styles */
-#typing-animation {
-  position: relative;
-  font-size: 30px;
-  font-weight: bold;
-  color: rgb(255, 255, 255);
-  overflow: hidden;
-  white-space: nowrap;
-  animation: typing 3s steps(20, end) infinite;
-}
-
-#typing-animation:before {
-  content: "";
-  /* position: absolute; */
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 100%;
-  background-color: #ccc;
-  animation: typing-cursor 0.5s ease-in-out infinite;
-}
-
-@keyframes typing {
-  from {
-    width: 0;
-  }
-  to {
-    width: 100%;
-  }
-}
-
-@keyframes typing-cursor {
-  from {
-    width: 5px;
-  }
-  to {
-    width: 0;
-  }
-}
-
-
-/* project image zoom effect */
-
-.zoom-effect {
-  overflow: hidden;
-  transition: transform 0.3s ease-out;
-}
-
-.zoom-effect:hover {
-  transform: scale(1.1);
-}
-
 
 /* ======================================
-   BLOG CARDS
+   ACCESSIBILITY BASICS
 ====================================== */
-.blog-entry {
-  transition: all 0.3s ease;
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 10000;
+  padding: 10px 16px;
+  background: var(--yellow);
+  color: #000;
+  border-radius: 4px;
+  font-weight: 600;
 }
-.blog-entry:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-}
-.block-20 {
-  height: 250px;
-  background-size: cover;
-  background-position: center;
-  display: block;
-  position: relative;
-}
-.blog-entry .text h3 {
-  font-size: 1.4rem;
-  line-height: 1.4;
-}
-.blog-entry .text p {
-  font-size: 0.95rem;
-  color: #666;
+.skip-link:focus { top: 12px; color: #000; }
+
+/* style.css removes focus outlines on links; bring back a clear one for keyboard users. */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--yellow) !important;
+  outline-offset: 3px;
+  box-shadow: none;
 }
 
-/* ===== HERO: reserve its height before the carousel script runs =====
-   The carousel is hidden (0px tall) until main.js starts it, which made the
-   whole page jump down on load (layout shift). 750px is the slider height set
-   in style.css (.owl-carousel.home-slider), so the finished look is unchanged. */
-#home-section {
-  min-height: 750px;
+/* ======================================
+   SCROLL PROGRESS BAR
+====================================== */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--yellow);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 10001;
+  pointer-events: none;
 }
 
-/* ===== NAVBAR LOGO ===== */
+/* ======================================
+   NAVBAR
+====================================== */
 .nav-logo {
   margin-right: 10px;
   transition: transform .3s ease;
@@ -140,29 +77,690 @@
   }
 }
 
-/* ===== PROJECT CARDS ===== */
-#project-section .resume-wrap {
+/* "Ctrl K" hint chip (desktop only) */
+.cmdk-chip {
+  align-items: center;
+  gap: 4px;
+  margin-left: 18px;
+  padding: 4px 8px;
+  min-height: 32px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: #bbb;
+  cursor: pointer;
+  transition: border-color .2s ease, color .2s ease;
+}
+.cmdk-chip:hover { border-color: var(--yellow); color: var(--yellow); }
+.cmdk-chip kbd {
+  padding: 0 4px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 11px;
+  box-shadow: none;
+}
+
+/* ======================================
+   HERO
+====================================== */
+/* Reserve the hero's height before the carousel script runs (stops the page jumping). */
+#home-section {
+  min-height: 750px;
+}
+
+.typing-animation {
+  display: block;
+  min-height: 1.5em;
+  margin-bottom: 1.2rem;
+  font-size: 30px;
+  font-weight: bold;
+  color: #fff;
+  white-space: nowrap;
+}
+.typing-animation::after {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  margin-left: 4px;
+  vertical-align: -0.12em;
+  background: var(--yellow);
+  animation: caret-blink 1s steps(1) infinite;
+}
+@keyframes caret-blink { 50% { opacity: 0; } }
+@media (max-width: 575.98px) {
+  .typing-animation { font-size: 22px; white-space: normal; }
+}
+
+.hero-status { line-height: 1.6; }
+.hero-status .status-dot { margin-right: 10px; }
+
+/* Green "available" dot */
+.status-dot {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--green);
+  top: -1px;
+}
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--green);
+  animation: status-pulse 2s ease-out infinite;
+}
+@keyframes status-pulse {
+  0% { transform: scale(1); opacity: .7; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.hero-buttons .btn { margin: 0; padding-left: 20px !important; padding-right: 20px !important; }
+/* Phones: the template centres the hero text, so centre the buttons too. */
+@media (max-width: 767.98px) {
+  .hero-buttons { justify-content: center; }
+}
+
+/* Yellow outline button (used for secondary recruiter actions) */
+.btn.btn-outline-yellow {
+  background: transparent;
+  border: 1px solid var(--yellow);
+  color: var(--yellow);
+}
+.btn.btn-outline-yellow:hover,
+.btn.btn-outline-yellow:focus-visible {
+  background: var(--yellow);
+  color: #000;
+}
+
+/* The template turns hover text white on the yellow background: keep it readable. */
+.btn.btn-white.btn-outline-white:hover { color: #000 !important; }
+
+/* ======================================
+   CARDS: subtle lift + yellow edge on hover (desktop pointers only)
+====================================== */
+.resume-wrap {
+  border: 1px solid transparent;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+@media (hover: hover) {
+  .skill-card:hover,
+  .project-card:hover,
+  .blog-card:hover,
+  #education-row .resume-wrap:hover,
+  .learning-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 189, 57, 0.45);
+    box-shadow: 0 14px 30px -18px rgba(255, 189, 57, 0.45);
+  }
+}
+
+/* ======================================
+   PILLS (shared)
+====================================== */
+.pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 14px;
+  border: 1px solid var(--yellow);
+  border-radius: 40px;
+  color: var(--yellow);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+.pill-small { padding: 1px 10px; font-size: 11px; letter-spacing: .5px; }
+.pill-grey { border-color: var(--line); color: #ccc; }
+
+/* ======================================
+   LOOKING-FOR STRIP
+====================================== */
+.looking-for-wrap { position: relative; z-index: 2; margin-top: 30px; }
+.looking-for {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  margin-bottom: 0;
+}
+.looking-for-label {
+  color: var(--yellow);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.looking-for .pill-list { flex: 1 1 420px; }
+.looking-for-note { margin-left: auto; color: #ccc; font-size: 14px; }
+@media (max-width: 767.98px) {
+  .looking-for-note { margin-left: 0; }
+}
+
+/* ======================================
+   ABOUT
+====================================== */
+#about-section .heading-section .underline { margin: 15px 0 25px; }
+.about-img img { width: 100%; height: auto; }
+
+/* ======================================
+   YELLOW DIVIDER LINES
+   style.css defines .underline inside a "min-width: 768px" media query by mistake,
+   so the lines were invisible on phones. Same look, now at every screen size.
+====================================== */
+.underline {
+  width: 100%;
+  height: 4px;
+  margin-top: 5px;
+  background-image: linear-gradient(to right, rgb(255, 255, 255) 0%, rgb(244, 244, 125) 20%, rgb(238, 238, 36) 50%, #ffbd39 100%);
+  opacity: .5;
+}
+
+/* ======================================
+   SECTION SUB-HEADINGS (Skills, Education)
+====================================== */
+.sub-heading { font-size: 30px; font-weight: 700; color: #fff; margin-bottom: 0; }
+#skills-section .underline { margin-top: 10px; }
+
+/* ======================================
+   JOURNEY TIMELINE
+====================================== */
+.journey {
+  position: relative;
+  display: flex;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+.journey::before {               /* the line */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 9px;
+  height: 2px;
+  background: linear-gradient(to right, rgba(255,255,255,.25), var(--yellow));
+}
+.journey-item {
+  position: relative;
+  flex: 1 1 0;
+  padding: 34px 12px 0;
+  text-align: center;
+}
+.journey-dot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  border-radius: 50%;
+  background: #000;
+  border: 2px solid rgba(255, 255, 255, .45);
+}
+.journey-item.is-current .journey-dot {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  box-shadow: 0 0 0 6px rgba(255, 189, 57, .18);
+}
+.journey-when { display: block; color: var(--yellow); font-weight: 900; font-size: 22px; line-height: 1.2; }
+.journey-title { margin: 6px 0 4px; font-size: 17px; font-weight: 600; color: #fff; line-height: 1.4; }
+.journey-text { margin: 0; font-size: 14px; line-height: 1.6; }
+
+@media (max-width: 767.98px) {   /* vertical on phones */
+  .journey { flex-direction: column; padding-left: 8px; }
+  .journey::before { left: 17px; right: auto; top: 6px; bottom: 6px; width: 2px; height: auto; background: linear-gradient(to bottom, rgba(255,255,255,.25), var(--yellow)); }
+  .journey-item { padding: 0 0 26px 46px; text-align: left; }
+  .journey-dot { left: 0; margin-left: 0; top: 2px; }
+}
+
+/* ======================================
+   SKILLS
+====================================== */
+.skill-group-title { font-size: 22px !important; font-weight: 600; margin-bottom: 18px; }
+.skill-list { margin: 0; padding: 0; list-style: none; }
+.skill-item { padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, .07); }
+.skill-item:first-child { border-top: 0; padding-top: 0; }
+.skill-name { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: #fff; font-weight: 500; }
+.used-in { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+.used-in-label { color: #8a8a8a; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; margin-right: 2px; }
+.used-tag {
+  padding: 0 9px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, .08);
+  color: #b5b5b5;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.learning-label { color: var(--yellow); font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
+.learning-card .skill-group-title { margin: 4px 0 12px; }
+.learning-progress { display: flex; align-items: center; gap: 12px; margin: 18px 0 10px; }
+.learning-progress .progress { flex: 1; height: .6rem; border-radius: 10px; background: rgba(255, 255, 255, .12); }
+.learning-progress .progress-bar { background: var(--yellow); border-radius: 10px; }
+.learning-pct { color: var(--yellow); font-weight: 700; font-size: 14px; }
+.learning-note { font-size: 14px; }
+
+/* ======================================
+   PROJECTS
+====================================== */
+.project-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-bottom: 30px;
 }
-.project-toggle {
+.filter-pill {
+  min-height: 44px;
+  min-width: 72px;
+  padding: 0 20px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  color: #ddd;
   font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+.filter-pill:hover { border-color: var(--yellow); color: var(--yellow); }
+.filter-pill.is-active { background: var(--yellow); border-color: var(--yellow); color: #000; }
+
+#project-section .resume-wrap { margin-bottom: 30px; }
+.project-toggle { font-size: 12px; min-height: 44px; }
+.project-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  background: rgba(255, 255, 255, .05);
+}
+.detail-label {
+  margin: 18px 0 8px;
+  color: var(--yellow);
+  font-size: 12px !important;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.arch-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.arch-box {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: #ddd;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.arch-arrow { color: var(--yellow); font-weight: 700; }
+.case-study {
+  margin: 20px 0 0;
+  padding-left: 14px;
+  border-left: 3px solid var(--yellow);
+}
+.case-study dt { color: var(--yellow); font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+.case-study dd { margin: 0 0 10px; font-size: 15px; }
+.project-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.project-buttons .btn { margin: 0; }
+.project-note { margin-top: 16px; font-style: italic; }
+.content-error {
+  padding: 16px;
+  border: 1px solid var(--yellow);
+  border-radius: 5px;
+  color: var(--yellow);
+  text-align: center;
 }
 
-/* ===== RESUME SUB-HEADINGS (Skills, Education) ===== */
-.sub-heading { font-size: 30px; font-weight: 700; color: #fff; margin-bottom: 0; }
-#skills-section .underline, #skills-section + .underline { margin-top: 10px; }
-
-/* Skill bars: name left, percentage right */
-.skill-mf span { color: #ccc; font-size: 15px; }
-.skill-mf .pull-right { float: right; color: #ffbd39; }
-
-/* Blog cards use the same look as project cards */
+/* ======================================
+   BLOGS
+====================================== */
 #blogs-section .resume-wrap h2 { font-size: 22px; line-height: 1.4; margin-top: 5px; }
 
-/* About: space between heading line and text */
-#about-section .heading-section .underline { margin: 15px 0 25px; }
+/* ======================================
+   CREDENTIALS
+====================================== */
+.cert-list { margin: 0; padding: 0; list-style: none; }
+.cert-list li { display: flex; gap: 12px; padding: 8px 0; }
+.cert-list .icon-certificate { color: var(--yellow); font-size: 20px; line-height: 1.6; }
+.cert-name { display: block; color: #fff; font-weight: 500; }
+.cert-meta { display: block; font-size: 14px; }
+.recommendation { margin: 0 0 20px; padding-left: 16px; border-left: 3px solid var(--yellow); }
+.recommendation blockquote { margin: 0; }
+.recommendation blockquote p { margin: 0 0 6px; color: #ddd; font-style: italic; }
+.recommendation figcaption { font-size: 14px; }
 
-/* Footer credit */
-.ftco-footer { padding: 2em 0; }
-.ftco-footer p, .ftco-footer a { color: rgba(255,255,255,.5); font-size: 14px; }
-.ftco-footer a:hover { color: #ffbd39; }
+/* ======================================
+   GITHUB BANNER + ACTIVITY
+====================================== */
+.github-status {
+  margin: 10px 0 0;
+  color: #ddd;
+  font-size: 14px;
+}
+.github-status .status-dot { margin-right: 8px; }
+.gh-graph { display: block; width: 100%; height: auto; }
+.coding-number { display: block; color: var(--yellow); font-size: 56px; font-weight: 900; line-height: 1.1; }
+.coding-label { color: #ddd; }
+
+/* ======================================
+   CONTACT
+====================================== */
+.contact-section .box p a { color: var(--yellow); word-break: break-word; }
+.btn-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  color: #ddd;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+.btn-copy:hover { border-color: var(--yellow); color: var(--yellow); }
+
+.contact-form-card {
+  padding: 30px;
+  border-radius: 5px;
+  background: var(--card);
+}
+.contact-form-card label { color: #fff; font-weight: 500; font-size: 14px; }
+.contact-form-card .form-control {
+  height: auto;
+  min-height: 48px;
+  padding: 10px 14px;
+  background: #1e1e1e !important;
+  border: 1px solid #444 !important;
+  border-radius: 4px;
+  color: #fff !important;
+  font-size: 15px;
+}
+.contact-form-card .form-control:focus { border-color: var(--yellow) !important; box-shadow: none; }
+.contact-form-card .form-control[aria-invalid="true"] { border-color: #ff7b7b !important; }
+.field-error { display: block; min-height: 1.4em; color: #ff9b9b; font-size: 13px; }
+.form-status { min-height: 1.6em; margin: 6px 0 14px; }
+.form-status.is-success { color: var(--green); }
+.form-status.is-error { color: #ff9b9b; }
+
+.question-cta { font-size: 34px; }
+.question-cta span { color: var(--yellow); }
+@media (max-width: 575.98px) {
+  .question-cta { font-size: 26px; }
+  .question-cta .btn { display: block; margin: 14px auto 0; width: max-content; }
+}
+
+/* Round icon button in the "Find me on" row (same look as the social icons) */
+.social-btn {
+  position: relative;
+  display: block;
+  float: left;            /* same as the template's social links, so it lines up with them */
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .1);
+  color: var(--yellow);
+  cursor: pointer;
+  transition: .3s all ease;
+}
+.social-btn span { font-size: 24px; line-height: 50px; }
+.social-btn:hover { background: var(--yellow); color: #000; }
+
+/* ======================================
+   FOOTER
+====================================== */
+.ftco-footer { padding: 2em 0 6em; }
+.ftco-footer p, .ftco-footer a { color: rgba(255, 255, 255, .6); font-size: 14px; }
+.ftco-footer a:hover { color: var(--yellow); }
+.footer-meta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+.code-link {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px !important;
+}
+.footer-share {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  background: transparent;
+  border: 0;
+  color: rgba(255, 255, 255, .6);
+  font-size: 14px;
+  cursor: pointer;
+}
+.footer-share:hover { color: var(--yellow); }
+.lighthouse-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-size: 13px; }
+.lh-badge { padding: 2px 10px; border: 1px solid var(--line); border-radius: 40px; color: #ccc; }
+.lh-score { color: var(--green); font-weight: 700; }
+
+/* ======================================
+   DIALOGS (summary, QR, command menu)
+====================================== */
+.sp-dialog {
+  width: min(720px, calc(100vw - 24px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  border: 1px solid rgba(255, 189, 57, .35);
+  border-radius: 10px;
+  background: #111;
+  color: #bbb;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .7);
+  overflow: auto;
+}
+.sp-dialog::backdrop { background: rgba(0, 0, 0, .75); }
+.sp-dialog-small { width: min(380px, calc(100vw - 24px)); }
+.sp-dialog-body { position: relative; padding: 32px; }
+.sp-dialog-title { margin: 0 0 4px; color: #fff; font-size: 30px; font-weight: 700; line-height: 1.25; }
+.sp-dialog-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #bbb;
+  font-size: 18px;
+  cursor: pointer;
+}
+.sp-dialog-close:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+
+.summary-kicker { margin: 0 0 6px; color: var(--yellow); font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
+.summary-role { margin: 0 0 6px; color: var(--yellow); font-weight: 600; }
+.summary-status { display: flex; align-items: baseline; gap: 10px; margin: 0 0 6px; color: #ddd; font-size: 14px; }
+.summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; }
+.summary-list { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.7; }
+.summary-list li { margin-bottom: 4px; }
+.summary-projects { margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.summary-projects li { margin-bottom: 10px; }
+.summary-projects strong { color: #fff; font-weight: 600; }
+.summary-badge { margin-left: 8px; padding: 0 8px; border: 1px solid var(--yellow); border-radius: 40px; color: var(--yellow); font-size: 11px; }
+.summary-oneline { display: block; line-height: 1.5; }
+.summary-skills { margin-top: 4px; }
+.summary-location { margin: 16px 0 0; font-size: 14px; }
+.summary-location span { color: var(--yellow); }
+.summary-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+.summary-actions .btn { margin: 0; padding: 10px 16px; min-height: 44px; }
+@media (max-width: 575.98px) {
+  .sp-dialog-body { padding: 26px 20px; }
+  .summary-grid { grid-template-columns: 1fr; }
+  .sp-dialog-title { font-size: 26px; }
+}
+
+.qr-image { display: block; width: 240px; height: 240px; margin: 18px auto 10px; border-radius: 6px; background: #fff; }
+.qr-url { margin: 0; color: var(--yellow); font-size: 14px; word-break: break-all; }
+
+/* Command menu */
+.cmdk { width: min(560px, calc(100vw - 24px)); margin-top: 12vh; }
+.cmdk-search { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.cmdk-search .icon-search { color: var(--yellow); }
+.cmdk-search input { flex: 1; min-width: 0; background: transparent; border: 0; outline: none !important; color: #fff; font-size: 16px; }
+.cmdk-search kbd { background: transparent; border: 1px solid var(--line); color: #999; font-size: 11px; box-shadow: none; }
+.cmdk-list { max-height: 50vh; margin: 0; padding: 8px; overflow: auto; list-style: none; }
+.cmdk-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: #ddd;
+  cursor: pointer;
+}
+.cmdk-item[aria-selected="true"] { background: rgba(255, 189, 57, .14); color: #fff; }
+.cmdk-hint { color: #888; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 45%; }
+.cmdk-empty { padding: 14px 12px; color: #888; }
+
+/* ======================================
+   QUICK ANSWERS (floating button + panel)
+====================================== */
+.chat-fab {
+  position: fixed;
+  right: calc(18px + env(safe-area-inset-right));
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  z-index: 1040;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 40px;
+  background: var(--yellow);
+  color: #000;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+  cursor: pointer;
+}
+.chat-fab:hover { filter: brightness(1.05); }
+.chat-panel {
+  position: fixed;
+  right: calc(18px + env(safe-area-inset-right));
+  bottom: calc(78px + env(safe-area-inset-bottom));
+  z-index: 1041;
+  display: flex;
+  flex-direction: column;
+  width: 360px;
+  max-height: min(560px, calc(100vh - 110px));
+  border: 1px solid rgba(255, 189, 57, .35);
+  border-radius: 10px;
+  background: #111;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .7);
+}
+.chat-panel[hidden] { display: none; }
+.chat-head { position: relative; padding: 16px 56px 10px 18px; border-bottom: 1px solid var(--line); }
+.chat-title { margin: 0; color: #fff; font-size: 18px; font-weight: 700; }
+.chat-sub { margin: 0; font-size: 12px; color: #999; }
+.chat-head .sp-dialog-close { top: 8px; right: 8px; }
+.chat-log { flex: 1; min-height: 120px; padding: 14px 16px; overflow-y: auto; font-size: 14px; line-height: 1.6; }
+.chat-msg { max-width: 88%; margin-bottom: 10px; padding: 8px 12px; border-radius: 10px; }
+.chat-bot { background: rgba(255, 255, 255, .08); color: #ddd; border-top-left-radius: 2px; }
+.chat-user { margin-left: auto; background: var(--yellow); color: #000; border-top-right-radius: 2px; }
+.chat-msg a { color: var(--yellow); text-decoration: underline; }
+.chat-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 10px; }
+.chat-chip {
+  min-height: 36px;
+  padding: 4px 12px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  color: #ddd;
+  font-size: 12px;
+  cursor: pointer;
+}
+.chat-chip:hover { border-color: var(--yellow); color: var(--yellow); }
+.chat-form { display: flex; gap: 8px; padding: 12px 16px 16px; border-top: 1px solid var(--line); }
+.chat-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  background: #1e1e1e;
+  border: 1px solid #444;
+  border-radius: 6px;
+  color: #fff;
+}
+.chat-form .btn { min-height: 44px; padding: 0 16px; }
+@media (max-width: 479.98px) {
+  .chat-panel { left: 0; right: 0; bottom: 0; width: 100%; max-height: 85vh; border-radius: 12px 12px 0 0; padding-bottom: env(safe-area-inset-bottom); }
+}
+/* Small phones: a round icon button, so it covers less of the page */
+@media (max-width: 575.98px) {
+  .chat-fab { width: 52px; height: 52px; padding: 0; justify-content: center; border-radius: 50%; }
+  .chat-fab .icon-comments { font-size: 20px; }
+  .chat-fab-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* Small notification ("Email copied", "Link copied") */
+.sp-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  z-index: 10002;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 32px);
+  padding: 10px 18px;
+  border-radius: 40px;
+  background: #fff;
+  color: #000;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+}
+.sp-toast[hidden] { display: none; }
+
+/* ======================================
+   REDUCED MOTION: no pulsing, blinking, lifting or smooth scrolling
+====================================== */
+@media (prefers-reduced-motion: reduce) {
+  .status-dot::after,
+  .typing-animation::after { animation: none; }
+  .resume-wrap, .nav-logo { transition: none; }
+  .resume-wrap:hover { transform: none !important; }
+  .ftco-animate { opacity: 1 !important; visibility: visible !important; animation: none !important; }
+  html { scroll-behavior: auto; }
+}

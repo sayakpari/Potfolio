@@ -4,11 +4,6 @@ if (currentYearElement) {
 	currentYearElement.textContent = new Date().getFullYear();
 }
 
-AOS.init({
-	duration: 800,
-	easing: 'slide'
-});
-
 (function($) {
 
 	"use strict";

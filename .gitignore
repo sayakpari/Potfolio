@@ -11,3 +11,6 @@ node_modules/
 
 # Secrets: never commit
 .env
+
+# Temporary screenshots and test output
+shots/
