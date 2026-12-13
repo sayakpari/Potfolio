@@ -52,61 +52,47 @@
   ],
   "skills": [
     {
+      "name": "Languages",
+      "keywords": [
+        "Java",
+        "JavaScript",
+        "Python (learning)",
+        "C",
+        "SQL"
+      ]
+    },
+    {
       "name": "Frontend",
       "keywords": [
         "React",
         "Vite",
-        "HTML / CSS",
+        "HTML/CSS",
         "Tailwind",
         "Bootstrap"
       ]
     },
     {
-      "name": "Backend",
+      "name": "Backend & databases",
       "keywords": [
         "Node.js",
         "Express",
         "REST APIs",
-        "JWT auth",
-        "Rate limiting"
-      ]
-    },
-    {
-      "name": "Databases",
-      "keywords": [
+        "JWT",
         "MongoDB",
-        "Mongoose",
-        "MySQL"
+        "MySQL",
+        "FastAPI (learning)"
       ]
     },
     {
-      "name": "AI",
+      "name": "AI, testing & tools",
       "keywords": [
-        "Python (learning)",
-        "FastAPI (learning)",
         "Gemini API (learning)",
-        "RAG"
-      ]
-    },
-    {
-      "name": "Test & ship",
-      "keywords": [
+        "RAG",
         "Jest",
-        "Supertest",
         "Git",
         "GitHub Actions",
         "Vercel",
         "Render"
-      ]
-    },
-    {
-      "name": "Languages",
-      "keywords": [
-        "Java",
-        "JavaScript",
-        "Python",
-        "C",
-        "SQL"
       ]
     },
     {

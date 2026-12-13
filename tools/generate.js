@@ -102,13 +102,10 @@ function buildResumeJson(D) {
       institution: e.place,
       area: e.title
     }, years(e.years))),
-    skills: (D.skillLayers || []).map((l) => ({
-      name: l.layer,
-      keywords: (l.items || []).map((i) => i.name + (i.learning ? ' (learning)' : ''))
-    })).concat(
-      has(D.languages) ? [{ name: 'Languages', keywords: D.languages }] : [],
-      has(D.fundamentals) ? [{ name: 'Fundamentals', keywords: D.fundamentals }] : []
-    ),
+    skills: (D.skillGroups || []).filter((g) => has(g.group) && has(g.items)).map((g) => ({
+      name: g.group,
+      keywords: g.items.filter((i) => has(i.name)).map((i) => i.name + (i.learning ? ' (learning)' : ''))
+    })).concat(has(D.fundamentals) ? [{ name: 'Fundamentals', keywords: D.fundamentals }] : []),
     projects: (D.projects || []).map((p) => ({
       name: p.title,
       description: [p.summary, p.status ? 'Status: ' + p.status + '.' : ''].filter(Boolean).join(' '),

@@ -176,7 +176,7 @@
 
   function staggeredReveal() {
     if (reduceMotion || !('IntersectionObserver' in window)) return;   // content simply shows
-    $all('#looking-for, #skills-stack').forEach(function (box) {
+    $all('#looking-for, #skills-card').forEach(function (box) {
       if (box.hidden) return;
       box.classList.add('reveal-ready');
       var io = new IntersectionObserver(function (entries) {
@@ -293,10 +293,10 @@
     return text.slice(0, text.lastIndexOf(' ', max)).replace(/[,:;]$/, '') + '…';
   }
 
-  // One line per skill layer: "Frontend: React · Vite · ..."
+  // One line per skill group: "Frontend: React · Vite · ..."
   function skillLines() {
-    return (D.skillLayers || []).filter(function (l) { return has(l.layer) && has(l.items); }).map(function (l) {
-      return { layer: l.layer, items: l.items.filter(function (i) { return has(i.name); }).map(function (i) { return i.name + (i.learning ? ' (learning)' : ''); }) };
+    return (D.skillGroups || []).filter(function (g) { return has(g.group) && has(g.items); }).map(function (g) {
+      return { group: g.group, items: g.items.filter(function (i) { return has(i.name); }).map(function (i) { return i.name + (i.learning ? ' (learning)' : ''); }) };
     });
   }
 
@@ -340,7 +340,7 @@
     if (skills.length) body.appendChild(el('div', { class: 'summary-skills' }, [
       el('h3', { class: 'detail-label', text: 'Skills' }),
       el('ul', { class: 'summary-stack' }, skills.map(function (l) {
-        return el('li', null, [el('strong', { text: l.layer + ': ' }), l.items.join(' · ')]);
+        return el('li', null, [el('strong', { text: l.group + ': ' }), l.items.join(' · ')]);
       }))
     ]));
     if (has(P.location)) body.appendChild(el('p', { class: 'summary-location' }, [el('span', { class: 'icon-map-signs', 'aria-hidden': 'true' }), ' ' + P.location]));
@@ -514,9 +514,7 @@
       return a;
     }
     if (/(stack|skill|tech|language|framework|tool|know)/.test(q)) {
-      var lines = skillLines().map(function (l) { return l.layer + ': ' + l.items.join(', ') + '. '; });
-      if (has(D.languages)) lines.push('Languages: ' + D.languages.join(', ') + '.');
-      return lines;
+      return skillLines().map(function (l) { return l.group + ': ' + l.items.join(', ') + '. '; });
     }
     if (/(built|build|project|made|make|portfolio|app|work)/.test(q)) {
       var out = [name + ' has built ' + projects.length + ' project' + (projects.length === 1 ? '' : 's') + ': '];

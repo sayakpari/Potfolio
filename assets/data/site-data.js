@@ -52,16 +52,17 @@ window.SITE_DATA = {
     { when: "Now",  title: "AI Invoice Manager", text: "Python, FastAPI, Gemini and RAG", current: true }
   ],
 
-  // SKILLS: shown as a "stack timeline", top to bottom like a real app.
-  // learning: true = small yellow "Learning" pill. current: true = hollow dot (layer still being learned).
-  skillLayers: [
-    { layer: "Frontend",    hint: "what users see",     items: [ {name:"React"}, {name:"Vite"}, {name:"HTML / CSS"}, {name:"Tailwind"}, {name:"Bootstrap"} ] },
-    { layer: "Backend",     hint: "APIs and security",  items: [ {name:"Node.js"}, {name:"Express"}, {name:"REST APIs"}, {name:"JWT auth"}, {name:"Rate limiting"} ] },
-    { layer: "Databases",   hint: "where data lives",   items: [ {name:"MongoDB"}, {name:"Mongoose"}, {name:"MySQL"} ] },
-    { layer: "AI",          hint: "currently learning", current: true, items: [ {name:"Python", learning:true}, {name:"FastAPI", learning:true}, {name:"Gemini API", learning:true}, {name:"RAG"} ] },
-    { layer: "Test & ship", hint: "quality and deploy", items: [ {name:"Jest"}, {name:"Supertest"}, {name:"Git"}, {name:"GitHub Actions"}, {name:"Vercel"}, {name:"Render"} ] }
+  // SKILLS: one row per group. learning: true = small yellow "Learning" tag.
+  skillGroups: [
+    { group: "Languages", items: [
+      {name:"Java"}, {name:"JavaScript"}, {name:"Python", learning:true}, {name:"C"}, {name:"SQL"} ] },
+    { group: "Frontend", items: [
+      {name:"React"}, {name:"Vite"}, {name:"HTML/CSS"}, {name:"Tailwind"}, {name:"Bootstrap"} ] },
+    { group: "Backend & databases", items: [
+      {name:"Node.js"}, {name:"Express"}, {name:"REST APIs"}, {name:"JWT"}, {name:"MongoDB"}, {name:"MySQL"}, {name:"FastAPI", learning:true} ] },
+    { group: "AI, testing & tools", items: [
+      {name:"Gemini API", learning:true}, {name:"RAG"}, {name:"Jest"}, {name:"Git"}, {name:"GitHub Actions"}, {name:"Vercel"}, {name:"Render"} ] }
   ],
-  languages: ["Java", "JavaScript", "Python", "C", "SQL"],
   fundamentals: ["OOP", "DSA", "DBMS", "Computer Networks", "Operating Systems"],
 
   education: [

@@ -27,16 +27,17 @@ It rebuilds `resume.json`, the contact card (`assets/docs/sayak-pari.vcf`) and t
 
 1. [Preview your changes](#1-preview-your-changes)
 2. [Projects](#2-projects): add one, add a screenshot, add live/demo links, mark as Completed
-3. [Blogs](#3-blogs): Medium or LinkedIn articles
-4. [Certifications and recommendations](#4-certifications-and-recommendations)
-5. [GitHub graph and coding profile](#5-github-graph-and-coding-profile)
-6. [Contact form (Formspree)](#6-contact-form-formspree)
-7. [Google Analytics](#7-google-analytics)
-8. [Replace the resume PDF](#8-replace-the-resume-pdf)
-9. [Replace a photo](#9-replace-a-photo)
-10. [Change the site address (repo rename or custom domain)](#10-change-the-site-address)
-11. [Publish: commit and push](#11-publish-commit-and-push)
-12. [Fixing "Content failed to load"](#12-fixing-content-failed-to-load)
+3. [Skills](#3-skills): add a skill, add or remove the "Learning" tag
+4. [Blogs](#4-blogs): Medium or LinkedIn articles
+5. [Certifications and recommendations](#5-certifications-and-recommendations)
+6. [GitHub graph and coding profile](#6-github-graph-and-coding-profile)
+7. [Contact form (Formspree)](#7-contact-form-formspree)
+8. [Google Analytics](#8-google-analytics)
+9. [Replace the resume PDF](#9-replace-the-resume-pdf)
+10. [Replace a photo](#10-replace-a-photo)
+11. [Change the site address (repo rename or custom domain)](#11-change-the-site-address)
+12. [Publish: commit and push](#12-publish-commit-and-push)
+13. [Fixing "Content failed to load"](#13-fixing-content-failed-to-load)
 
 ---
 
@@ -126,7 +127,50 @@ Also update the matching texts elsewhere in the file if they mention it:
 
 ---
 
-## 3. Blogs
+## 3. Skills
+
+Skills are in the `skillGroups: [ ... ]` list. Each group is one row on the site: the group name
+on the left, its skills as chips on the right.
+
+```js
+{ group: "Frontend", items: [
+  {name:"React"}, {name:"Vite"}, {name:"HTML/CSS"}, {name:"Tailwind"}, {name:"Bootstrap"} ] },
+```
+
+### Add a skill
+
+Put `{name:"..."}` in the right group's `items`, with a comma between items. Example, adding Redux to Frontend:
+
+```js
+{ group: "Frontend", items: [
+  {name:"React"}, {name:"Redux"}, {name:"Vite"}, {name:"HTML/CSS"}, {name:"Tailwind"}, {name:"Bootstrap"} ] },
+```
+
+Chips appear in the order you write them, so put your strongest skills first.
+
+### Add or remove the "Learning" tag
+
+`learning:true` shows a small yellow **Learning** tag inside the chip (for things you are still learning):
+
+```js
+{name:"Python", learning:true}     // shows "Python  LEARNING"
+{name:"Python"}                    // tag removed: you are confident with it now
+```
+
+The "Learning = currently learning" legend under the card appears only while at least one skill has the tag.
+
+### Add a new group
+
+Copy a whole `{ group: "...", items: [ ... ] },` line, change the name and the items. Keep it to 4 or 5
+groups so the card stays short.
+
+The grey **Fundamentals** line under the skills comes from `fundamentals: [ ... ]`.
+
+After changing skills, run `node tools/generate.js` (the skills also go into `resume.json`).
+
+---
+
+## 4. Blogs
 
 Blogs are in `blogs: [ ... ]`. Newest first. Example for a **Medium** article:
 
@@ -147,7 +191,7 @@ browser bar and paste it into `newsletter: "..."`.
 
 ---
 
-## 4. Certifications and recommendations
+## 5. Certifications and recommendations
 
 This section stays hidden until at least one is filled in. **Only add real ones.**
 
@@ -165,7 +209,7 @@ ideally from a LinkedIn recommendation so recruiters can check it.
 
 ---
 
-## 5. GitHub graph and coding profile
+## 6. GitHub graph and coding profile
 
 The "Activity" section is hidden until one of these is turned on.
 
@@ -193,7 +237,7 @@ Update the number now and then. It must be true.
 
 ---
 
-## 6. Contact form (Formspree)
+## 7. Contact form (Formspree)
 
 Right now the Contact section shows the "Have a Question? Click Here" Google Form button.
 You can add a real form that sends messages straight to your email, for free:
@@ -214,7 +258,7 @@ To remove the form again, set `formspreeId: ""`.
 
 ---
 
-## 7. Google Analytics
+## 8. Google Analytics
 
 1. Go to https://analytics.google.com → **Admin** → **Create** → **Property**. Name it "Portfolio".
 2. Choose **Web**, enter `https://sayakpari.github.io/Potfolio/`, and create the stream.
@@ -230,7 +274,7 @@ Leave it empty (`""`) to load no analytics at all.
 
 ---
 
-## 8. Replace the resume PDF
+## 9. Replace the resume PDF
 
 1. Export your new resume as PDF.
 2. Name it exactly `sayak-pari-resume.pdf` and copy it over the old one in `assets/docs/`.
@@ -244,7 +288,7 @@ your phone number being public (anyone can download the PDF).
 
 ---
 
-## 9. Replace a photo
+## 10. Replace a photo
 
 The site uses each photo twice: a `.webp` (small, modern) and a `.png`/`.jpg` fallback **with the same name**.
 
@@ -258,7 +302,7 @@ Both files must exist, or the photo will not show.
 
 ---
 
-## 10. Change the site address
+## 11. Change the site address
 
 Do this if you rename the repository (for example `Potfolio` → `portfolio`), move to
 `https://sayakpari.github.io/`, or buy a custom domain (for example `sayakpari.dev`).
@@ -303,7 +347,7 @@ This remakes the QR code and the contact card with the new address. It also warn
 
 ---
 
-## 11. Publish: commit and push
+## 12. Publish: commit and push
 
 In a terminal in the project folder:
 
@@ -318,7 +362,7 @@ open the site and press **Ctrl + F5**.
 
 ---
 
-## 12. Fixing "Content failed to load"
+## 13. Fixing "Content failed to load"
 
 If the Projects section says **"Content failed to load: check assets/data/site-data.js"**,
 the data file has a typing mistake. The usual causes:

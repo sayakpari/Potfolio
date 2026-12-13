@@ -31,19 +31,17 @@ html, body {
 noscript { display: none !important; }
 
 /* Fade-in elements must be visible on paper (also the staggered pills and skill rows) */
-.ftco-animate, .lf-pill, .stack-row { opacity: 1 !important; visibility: visible !important; transform: none !important; }
+.ftco-animate, .lf-pill, .skill-row { opacity: 1 !important; visibility: visible !important; transform: none !important; }
 
-/* Looking-for band and skills timeline: plain and compact */
+/* Looking-for strip and skills: plain and compact */
 .looking-for-band { border: 0 !important; }
 .looking-for { min-height: 0 !important; padding: 0 0 6pt !important; justify-content: flex-start !important; gap: 4pt 8pt !important; }
-.stack-dot, .stack-row::before, .stack-sep { display: none !important; }
-.stack-row { padding: 3pt 0 !important; gap: 10pt !important; }
-.stack-layer { flex: 0 0 90pt !important; }
-.stack-name { font-size: 10.5pt !important; font-weight: 700 !important; }
-.stack-hint { display: none !important; }
-.stack-chips { gap: 4pt !important; }
-.stack-chip { padding: 1pt 5pt !important; font-size: 9.5pt !important; }
-.stack-extra span { display: block; }
+.skill-row { padding: 3pt 0 !important; gap: 10pt !important; border-color: #ddd !important; }
+.skill-group { flex: 0 0 125pt !important; font-size: 10.5pt !important; font-weight: 700 !important; padding-top: 0 !important; }
+.skill-chips { gap: 4pt !important; }
+.skill-chip { padding: 1pt 5pt !important; font-size: 9.5pt !important; }
+.skill-learning { font-size: 7pt !important; border: 1px solid #999 !important; }
+.skills-legend { display: none !important; }
 
 /* Hero becomes a simple header */
 #home-section, .hero, .owl-carousel, .owl-stage-outer, .slider-item, .slider-text, .one-forth {
@@ -83,7 +81,7 @@ noscript { display: none !important; }
 .resume-wrap h2 { font-size: 12pt !important; margin: 2pt 0 !important; }
 .resume-wrap .date { font-size: 11pt !important; font-weight: 700; }
 .resume-wrap .position { font-size: 8.5pt !important; letter-spacing: 1px !important; }
-.pill, .lf-pill, .stack-chip, .arch-box { border: 1px solid #999 !important; }
+.pill, .lf-pill, .skill-chip, .arch-box { border: 1px solid #999 !important; }
 .journey { display: block !important; }
 .journey::before { display: none !important; }
 .journey-item { display: inline-block; width: 32%; padding: 0 0 6pt !important; text-align: left !important; vertical-align: top; }

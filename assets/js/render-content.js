@@ -199,41 +199,32 @@
     $all('#ftco-nav a[href="' + hash + '"]').forEach(function (a) { hide(a.closest('li')); });
   }
 
-  /* ---------- skills: "stack timeline" ---------- */
+  /* ---------- skills: grouped chips ---------- */
 
   function renderSkills() {
-    var box = $('#skills-stack');
+    var box = $('#skills-card');
     if (!box) return;
-    var layers = (D.skillLayers || []).filter(function (l) { return has(l.layer) && has(l.items); });
-    if (layers.length) {
-      box.appendChild(el('ol', { class: 'stack-list' }, layers.map(function (l, i) {
-        return el('li', { class: 'stack-row' + (l.current ? ' is-current' : ''), style: '--i:' + i }, [
-          el('span', { class: 'stack-dot', 'aria-hidden': 'true' }),
-          el('div', { class: 'stack-layer' }, [
-            el('h3', { class: 'stack-name', text: l.layer }),
-            has(l.hint) ? el('span', { class: 'stack-hint', text: l.hint }) : null
-          ]),
-          el('ul', { class: 'stack-chips', 'aria-label': l.layer + ' skills' }, l.items.filter(function (it) { return has(it.name); }).map(function (it) {
-            return el('li', { class: 'stack-chip' }, [
+    var groups = (D.skillGroups || []).filter(function (g) { return has(g.group) && has(g.items); });
+    var anyLearning = false;
+    if (groups.length) {
+      box.appendChild(el('ul', { class: 'skill-rows' }, groups.map(function (g, i) {
+        return el('li', { class: 'skill-row', style: '--i:' + i }, [
+          el('h3', { class: 'skill-group', text: g.group }),
+          el('ul', { class: 'skill-chips', 'aria-label': g.group }, g.items.filter(function (it) { return has(it.name); }).map(function (it) {
+            if (it.learning) anyLearning = true;
+            return el('li', { class: 'skill-chip' }, [
               it.name,
-              it.learning ? el('span', { class: 'stack-learning', text: 'Learning' }) : null
+              it.learning ? el('span', { class: 'skill-learning', text: 'Learning' }) : null
             ]);
           }))
         ]);
       })));
     }
-    var extra = [];
-    if (has(D.languages)) extra.push(el('span', null, [el('strong', { text: 'Languages: ' }), D.languages.filter(has).join(' · ')]));
-    if (has(D.fundamentals)) extra.push(el('span', null, [el('strong', { text: 'Fundamentals: ' }), D.fundamentals.filter(has).join(' · ')]));
-    if (extra.length) {
-      var line = el('p', { class: 'stack-extra mb-0' });
-      extra.forEach(function (part, i) {
-        if (i) line.appendChild(el('span', { class: 'stack-sep', 'aria-hidden': 'true', text: '|' }));
-        line.appendChild(part);
-      });
-      box.appendChild(line);
-    }
-    if (layers.length || extra.length) show(box);
+    var foot = [];
+    if (has(D.fundamentals)) foot.push(el('p', { class: 'skills-fundamentals mb-0' }, [el('strong', { text: 'Fundamentals: ' }), D.fundamentals.filter(has).join(' · ')]));
+    if (anyLearning) foot.push(el('p', { class: 'skills-legend mb-0' }, [el('span', { class: 'skill-learning', text: 'Learning' }), ' = currently learning']));
+    if (foot.length) box.appendChild(el('div', { class: 'skills-foot' }, foot));
+    if (groups.length || foot.length) show(box);
   }
 
   /* ---------- "currently learning" card (under the projects) ---------- */
