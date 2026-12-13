@@ -147,3 +147,22 @@
 .project-toggle {
   font-size: 12px;
 }
+
+/* ===== RESUME SUB-HEADINGS (Skills, Education) ===== */
+.sub-heading { font-size: 30px; font-weight: 700; color: #fff; margin-bottom: 0; }
+#skills-section .underline, #skills-section + .underline { margin-top: 10px; }
+
+/* Skill bars: name left, percentage right */
+.skill-mf span { color: #ccc; font-size: 15px; }
+.skill-mf .pull-right { float: right; color: #ffbd39; }
+
+/* Blog cards use the same look as project cards */
+#blogs-section .resume-wrap h2 { font-size: 22px; line-height: 1.4; margin-top: 5px; }
+
+/* About: space between heading line and text */
+#about-section .heading-section .underline { margin: 15px 0 25px; }
+
+/* Footer credit */
+.ftco-footer { padding: 2em 0; }
+.ftco-footer p, .ftco-footer a { color: rgba(255,255,255,.5); font-size: 14px; }
+.ftco-footer a:hover { color: #ffbd39; }

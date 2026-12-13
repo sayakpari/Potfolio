@@ -74,7 +74,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar ftco-navbar-light site-navbar-target" id="ftco-navbar">
 	    <div class="container">
 	      <a class="navbar-brand d-flex align-items-center" href="#home-section" aria-label="Sayak Pari, home">
-	        <img src="assets/images/logo.svg" alt="" width="36" height="36" class="nav-logo"> <span>Sayak Pari</span>
+	        <img src="assets/images/logo.svg" alt="" width="36" height="36" class="nav-logo"><span>Sayak Pari</span>
 	      </a>
 	      <button class="navbar-toggler js-fh5co-nav-toggle fh5co-nav-toggle" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
 	        <span class="oi oi-menu"></span> Menu
@@ -87,6 +87,7 @@
 	          <li class="nav-item"><a href="#resume-section" class="nav-link"><span>Resume</span></a></li>
               <li class="nav-item"><a href="#skills-section" class="nav-link"><span>Skills</span></a></li>
 	          <li class="nav-item"><a href="#project-section" class="nav-link"><span>Projects</span></a></li>
+              <!-- ✅ NEW: Blogs link added (exactly after Projects) -->
 	          <li class="nav-item"><a href="#blogs-section" class="nav-link"><span>Blogs</span></a></li>
 	          <li class="nav-item"><a href="#contact-section" class="nav-link"><span>Contact</span></a></li>
 	        </ul>
@@ -111,6 +112,7 @@
 						<!-- Element to contain animated typing -->
 						<span id="typing-animation"></span>
 
+
 						<br>
 						<br>
 			            <h2>Software Developer | MERN Stack &amp; AI</h2>
@@ -129,7 +131,7 @@
 
     <section class="ftco-about img ftco-section ftco-no-pb" id="about-section">
     	<div class="container">
-				<div class="row d-flex align-items-stretch">
+			<div class="row d-flex align-items-stretch">
 					<div class="col-md-6 col-lg-5 d-flex">
 						<div class="img-about img d-flex align-items-stretch">
 							<div class="overlay">
@@ -157,7 +159,7 @@
 									<li class="d-flex"><span>Education:</span> <span>B.Tech in CSBS (2021–2025)</span></li>
 									<li class="d-flex"><span>Language:</span> <span>English, Hindi, Bengali</span></li>
 									<li class="d-flex"><span>Other Skills:</span> <span>Git, GitHub, Excel, JIRA, Google Analytics &amp; SEO</span></li>
-									<li class="d-flex"><span>Interest:</span> <span>AI research, Fitness, Music, Travel Photography</span></li>
+									<li class="d-flex"><span>Interest:</span> <span>Traveling, Travel Photography, Teaching</span></li>
 									
 								</ul>
 							</div>
@@ -197,7 +199,7 @@
 		</div>
     </section>
 
-    <div class="underline"></div>
+    <div class="container"><div class="underline"></div></div>
 
 	<section class="ftco-section ftco-no-pb" id="resume-section">
     <div class="container">
@@ -214,19 +216,17 @@
 
         <section class="ftco-section ftco-no-pb" id="skills-section">
             <div class="row">
-                <h1 class="big-4">Skills</h1>
+              <div class="col-12 text-center ftco-animate">
+                <h3 class="sub-heading">Skills</h3>
                 <div class="underline"></div>
+              </div>
             </div>
             <br>
 		
 		<div class="row">
-				<div class="col-md-6">
-					<div class="resume-wrap ftco-animate">
-						<span class="date"></span>
-						<h2></h2>
-						<span class="position"></span>
-						<div class="mt-4">
-							<ul>
+				<div class="col-md-6 d-flex">
+					<div class="resume-wrap ftco-animate w-100">
+						<div class="skill-mf">
 								<span>Java</span> <span class="pull-right">90%</span>
 									<div class="progress">
 										<div class="progress-bar" role="progressbar" style="width: 90%" aria-valuenow="90" aria-valuemin="0"
@@ -262,19 +262,13 @@
 										<div class="progress-bar" role="progressbar" style="width: 75%" aria-valuenow="75" aria-valuemin="0"
 											aria-valuemax="100"></div>
 									</div>
-							</ul>
-						</div>
+							</div>
 					</div>
-
 				</div>
 
-				<div class="col-md-6">
-					<div class="resume-wrap ftco-animate">
-						
-						<h2></h2>
-						<span class="position"></span>
-					
-							<ul>
+				<div class="col-md-6 d-flex">
+					<div class="resume-wrap ftco-animate w-100">
+						<div class="skill-mf">
 								<span>MySQL / DBMS</span> <span class="pull-right">85%</span>
 									<div class="progress">
 										<div class="progress-bar" role="progressbar" style="width: 85%" aria-valuenow="85" aria-valuemin="0"
@@ -304,9 +298,8 @@
 										<div class="progress-bar" role="progressbar" style="width: 85%" aria-valuenow="85" aria-valuemin="0"
 											aria-valuemax="100"></div>
 									</div>
-							</ul>
+							</div>
 					</div>
-
 				</div>
 			</div>
 
@@ -324,9 +317,11 @@
 		<br>
 
 		<div class="row">
-			<h1 class="big-4">Education</h1>
-			<div class="underline"></div>
-		</div>
+              <div class="col-12 text-center ftco-animate">
+                <h3 class="sub-heading">Education</h3>
+                <div class="underline"></div>
+              </div>
+            </div>
 		<br>
 		
 			<div class="row">
@@ -360,8 +355,6 @@
     				<p><a href="assets/docs/sayak-pari-resume.pdf" target="_blank" rel="noopener" class="btn btn-primary py-4 px-5">Download Resume</a></p>
     			</div>
     		</div>
-
-    		<div class="underline mt-5"></div>
         </section>
     	</div>
     </section>
@@ -370,15 +363,20 @@
 
     <section class="ftco-section" id="project-section">
       <div class="container">
-        <div class="row justify-content-center mb-5 pb-5">
+        <div class="row justify-content-center mb-3">
           <div class="col-md-7 heading-section text-center ftco-animate">
             <h1 class="big big-2" aria-hidden="true">Projects</h1>
             <h2 class="mb-4">Projects</h2>
             <p>Full-stack and AI projects I have built or am currently building. Each card shows the project's current status.</p>
           </div>
         </div>
+        <div class="row mb-5">
+          <div class="col-12 ftco-animate">
+            <div class="underline"></div>
+          </div>
+        </div>
 
-        <!-- PROJECT CARDS: to add a project, copy one "col-lg-4" block below and edit its text and links. -->
+        <!-- PROJECT CARDS: to add a project, copy one "col-lg-4" block, give its details div a new id (project-4-details) and use the same id in its Read more button. -->
         <div class="row align-items-start">
 
           <!-- Project 1: JobTrack -->
@@ -387,18 +385,18 @@
               <span class="date">Completed</span>
               <h2>JobTrack</h2>
               <span class="position">React &middot; Vite &middot; Node.js &middot; Express &middot; MongoDB Atlas &middot; Tailwind CSS</span>
-              <p class="mt-4 mb-0"><button type="button" class="btn btn-white btn-outline-white py-2 px-3 project-toggle" data-toggle="collapse" data-target="#project-1-details" aria-expanded="false" aria-controls="project-1-details">Read more ↓</button></p>
               <div class="collapse" id="project-1-details">
-                <p class="mt-4">A full-stack MERN application to track and manage job applications.</p>
-                <ul>
-                  <li>Add, edit and delete job applications</li>
-                  <li>Track status: Applied, Interview, Rejected, Selected</li>
-                  <li>Filters plus a dashboard with status and monthly charts</li>
-                  <li>REST API with request validation, Helmet and rate limiting, covered by automated API tests</li>
-                  <li>Deployed: frontend on Vercel, backend on Render</li>
-                </ul>
-                <p class="mb-0"><a href="https://github.com/sayakpari/JobTrack" target="_blank" rel="noopener" class="btn btn-primary py-2 px-3">View on GitHub →</a></p>
+              <p class="mt-4">A full-stack MERN application to track and manage job applications.</p>
+              <ul>
+                <li>Add, edit and delete job applications</li>
+                <li>Track status: Applied, Interview, Rejected, Selected</li>
+                <li>Filters plus a dashboard with status and monthly charts</li>
+                <li>REST API with request validation, Helmet and rate limiting, covered by automated API tests</li>
+                <li>Deployed: frontend on Vercel, backend on Render</li>
+              </ul>
+              <p class="mb-0"><a href="https://github.com/sayakpari/JobTrack" target="_blank" rel="noopener" class="btn btn-primary py-2 px-3">View on GitHub →</a></p>
               </div>
+              <p class="mt-3 mb-0"><button type="button" class="btn btn-white btn-outline-white py-2 px-3 project-toggle" data-toggle="collapse" data-target="#project-1-details" aria-expanded="false" aria-controls="project-1-details">Read more ↓</button></p>
             </div>
           </div>
 
@@ -408,18 +406,18 @@
               <span class="date">Completed</span>
               <h2>Smart Campus</h2>
               <span class="position">React &middot; Node.js &middot; Express &middot; MongoDB &middot; JWT</span>
-              <p class="mt-4 mb-0"><button type="button" class="btn btn-white btn-outline-white py-2 px-3 project-toggle" data-toggle="collapse" data-target="#project-2-details" aria-expanded="false" aria-controls="project-2-details">Read more ↓</button></p>
               <div class="collapse" id="project-2-details">
-                <p class="mt-4">A MERN University Management System with one secure portal for admins, teachers and students.</p>
-                <ul>
-                  <li>Role-based dashboards and access control</li>
-                  <li>Secure login with JWT, rotating refresh tokens and rate limiting</li>
-                  <li>Departments, courses, enrollment, attendance, exams and results</li>
-                  <li>Announcements, notifications and CSV reports</li>
-                  <li>115 backend + 17 frontend automated tests</li>
-                </ul>
-                <p class="mb-0">Source code and live demo coming soon.</p>
+              <p class="mt-4">A MERN University Management System with one secure portal for admins, teachers and students.</p>
+              <ul>
+                <li>Role-based dashboards and access control</li>
+                <li>Secure login with JWT, rotating refresh tokens and rate limiting</li>
+                <li>Departments, courses, enrollment, attendance, exams and results</li>
+                <li>Announcements, notifications and CSV reports</li>
+                <li>115 backend + 17 frontend automated tests</li>
+              </ul>
+              <p class="mb-0">Source code and live demo coming soon.</p>
               </div>
+              <p class="mt-3 mb-0"><button type="button" class="btn btn-white btn-outline-white py-2 px-3 project-toggle" data-toggle="collapse" data-target="#project-2-details" aria-expanded="false" aria-controls="project-2-details">Read more ↓</button></p>
             </div>
           </div>
 
@@ -429,17 +427,17 @@
               <span class="date">In Progress</span>
               <h2>AI Invoice Manager</h2>
               <span class="position">React &middot; Node.js &middot; Express &middot; MongoDB &middot; Python &middot; FastAPI &middot; Gemini</span>
-              <p class="mt-4 mb-0"><button type="button" class="btn btn-white btn-outline-white py-2 px-3 project-toggle" data-toggle="collapse" data-target="#project-3-details" aria-expanded="false" aria-controls="project-3-details">Read more ↓</button></p>
               <div class="collapse" id="project-3-details">
-                <p class="mt-4">An AI-powered invoice platform for Indian small businesses: upload supplier invoices, extract data with AI, check GST and track payments.</p>
-                <ul>
-                  <li>AI extraction pipeline: Gemini vision, PDF text parsing, OCR fallback</li>
-                  <li>GST arithmetic, GSTIN checks, duplicate detection, payment tracking</li>
-                  <li>Chat assistant that answers questions from invoice data (hybrid RAG)</li>
-                  <li>Backend API and Python AI service built and tested; React frontend in progress</li>
-                </ul>
-                <p class="mb-0">Source code coming soon.</p>
+              <p class="mt-4">An AI-powered invoice platform for Indian small businesses: upload supplier invoices, extract data with AI, check GST and track payments.</p>
+              <ul>
+                <li>AI extraction pipeline: Gemini vision, PDF text parsing, OCR fallback</li>
+                <li>GST arithmetic, GSTIN checks, duplicate detection, payment tracking</li>
+                <li>Chat assistant that answers questions from invoice data (hybrid RAG)</li>
+                <li>Backend API and Python AI service built and tested; React frontend in progress</li>
+              </ul>
+              <p class="mb-0">Source code coming soon.</p>
               </div>
+              <p class="mt-3 mb-0"><button type="button" class="btn btn-white btn-outline-white py-2 px-3 project-toggle" data-toggle="collapse" data-target="#project-3-details" aria-expanded="false" aria-controls="project-3-details">Read more ↓</button></p>
             </div>
           </div>
 
@@ -447,73 +445,58 @@
       </div>
     </section>
 
-    <div class="container">
-      <div class="underline"></div>
-    </div>
-
+    <!-- ==================== BLOGS SECTION ==================== -->
     <section class="ftco-section" id="blogs-section">
       <div class="container">
-        <div class="row justify-content-center mb-5 pb-5">
+        <div class="row justify-content-center mb-3">
           <div class="col-md-7 heading-section text-center ftco-animate">
             <h1 class="big big-2" aria-hidden="true">Blogs</h1>
             <h2 class="mb-4">My Blogs</h2>
             <p>Notes and thoughts on AI, full-stack development and what I am learning.</p>
           </div>
         </div>
+        <div class="row mb-5">
+          <div class="col-12 ftco-animate">
+            <div class="underline"></div>
+          </div>
+        </div>
 
-        <div class="row justify-content-center">
+        <div class="row justify-content-center align-items-stretch">
 
-          <!-- BLOG CARD: to add a post, copy this whole "col-md-4" block and change its link, date, title and summary -->
-          <div class="col-md-4 d-flex ftco-animate">
-  <div class="blog-entry align-self-stretch">
-    
-    <a href="https://medium.com/@sayakpari/the-paper-that-created-modern-ai-and-why-im-starting-here-8f60c0246534" target="_blank" rel="noopener" 
-       class="block-20 zoom-effect" 
-       style="background-image: url('assets/images/blog-attention-paper.jpg');">
-    </a>
+          <!-- BLOG CARDS: same style as the project cards. To add a post, copy one "col-lg-4" block and change the date, platform, title, summary and link.
+               For a LinkedIn newsletter article, set the platform line to "LinkedIn Newsletter &middot; Attention to AI" and paste its LinkedIn URL. -->
 
-    <div class="text mt-3 px-2">
-      <div class="meta mb-3">
-        <span class="date">March 2026</span>
-      </div>
-
-      <h3 class="heading">
-        <a href="https://medium.com/@sayakpari/the-paper-that-created-modern-ai-and-why-im-starting-here-8f60c0246534" target="_blank" rel="noopener">
-          The Paper That Created Modern AI (And Why I’m Starting Here)
-        </a>
-      </h3>
-
-      <p>
-        Why I am starting my AI learning journey with the research paper behind modern AI.
-      </p>
-
-      <p>
-        <a href="https://medium.com/@sayakpari/the-paper-that-created-modern-ai-and-why-im-starting-here-8f60c0246534" target="_blank" rel="noopener"
-           class="btn btn-primary py-2 px-3">
-           Read on Medium →
-        </a>
-      </p>
-    </div>
-  </div>
-</div>
+          <!-- Blog 1 -->
+          <div class="col-lg-4 d-flex ftco-animate">
+            <div class="resume-wrap w-100 d-flex flex-column">
+              <span class="date">March 2026</span>
+              <h2>The Paper That Created Modern AI (And Why I'm Starting Here)</h2>
+              <span class="position">Medium &middot; AI &middot; Research Papers</span>
+              <p class="mt-4">Why I am starting my AI learning journey with the research paper behind modern AI.</p>
+              <p class="mt-auto mb-0"><a href="https://medium.com/@sayakpari/the-paper-that-created-modern-ai-and-why-im-starting-here-8f60c0246534" target="_blank" rel="noopener" class="btn btn-primary py-2 px-3">Read Full Blog →</a></p>
+            </div>
+          </div>
 
         </div>
 
+        <!-- Optional: Link to your blog platform -->
         <div class="row justify-content-center mt-5">
           <div class="col-md-10 text-center ftco-animate">
-            <div class="d-flex flex-wrap justify-content-center">
-              <a href="https://medium.com/@sayakpari" target="_blank" rel="noopener" class="btn btn-primary py-3 px-5 m-2">View All Blogs on Medium →</a>
-              <!-- Replace with exact newsletter URL -->
-              <a href="https://www.linkedin.com/in/sayakpari/recent-activity/newsletter/" target="_blank" rel="noopener" class="btn btn-white btn-outline-white py-3 px-5 m-2">Read &ldquo;Attention to AI&rdquo; on LinkedIn →</a>
-            </div>
+            <p>
+              <a href="https://medium.com/@sayakpari" target="_blank" rel="noopener" class="btn btn-primary py-3 px-4 m-2">View All Blogs on Medium →</a>
+              <!-- Replace this link with your exact newsletter URL (open the newsletter on LinkedIn and copy the address bar) -->
+              <a href="https://www.linkedin.com/in/sayakpari/recent-activity/newsletter/" target="_blank" rel="noopener" class="btn btn-primary py-3 px-4 m-2">Read "Attention to AI" on LinkedIn →</a>
+            </p>
           </div>
         </div>
       </div>
     </section>
+    <!-- ==================== END BLOGS SECTION ==================== -->
 
 	<section class="ftco-section ftco-no-pt ftco-no-pb ftco-counter img" id="section-counter">
 	  <div class="ftco-section ftco-hireme img margin-top" style="background-image: url('assets/images/github-banner-bg.jpg'); background-image: image-set(url('assets/images/github-banner-bg.webp') type('image/webp'), url('assets/images/github-banner-bg.jpg') type('image/jpeg'));">
-				<div class="row mx-0 justify-content-center">
+			<div class="container">
+				<div class="row justify-content-center">
 					<div class="col-md-7 ftco-animate text-center">
 						<h2>More projects on<span> GitHub  </span> </h2>
 						<div class="heading"> <h4> Explore my repositories and ongoing work. </h4>
@@ -522,6 +505,7 @@
 						</div>
 					</div>
 				</div>
+			</div>
 		</div>
 	</section>
 
@@ -529,11 +513,16 @@
 
     <section class="ftco-section contact-section ftco-no-pb" id="contact-section">
       <div class="container">
-      	<div class="row justify-content-center mb-5 pb-3">
+      	<div class="row justify-content-center mb-3">
           <div class="col-md-7 heading-section text-center ftco-animate">
             <h1 class="big big-2" aria-hidden="true">Contact</h1>
             <h2 class="mb-4">Contact Me</h2>
             <p>Below are the details to reach out to me!</p>
+          </div>
+        </div>
+        <div class="row mb-5">
+          <div class="col-12 ftco-animate">
+            <div class="underline"></div>
           </div>
         </div>
 
@@ -596,7 +585,7 @@
 		  <div class="row">
 			<div class="col-md-12 text-center">
 			  <!-- Template credit required by the Clark template licence (CC BY 3.0). -->
-			  <p><small>&copy; <span id="current-year">2026</span> Sayak Pari &middot; Template by <a href="https://colorlib.com" target="_blank" rel="noopener">Colorlib</a></small></p>
+			  <p class="mb-0">&copy; <span id="current-year">2026</span> Sayak Pari &middot; Template by <a href="https://colorlib.com" target="_blank" rel="noopener">Colorlib</a></p>
 			</div>
 		  </div>
 		</div>

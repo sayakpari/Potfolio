@@ -7,10 +7,16 @@
 (function () {
   'use strict';
 
+  // Run only once, even if the hero carousel copies the slide.
+  if (window.typingStarted) {
+    return;
+  }
+
   var typingAnimationElement = document.getElementById('typing-animation');
   if (!typingAnimationElement) {
     return;
   }
+  window.typingStarted = true;
 
   // Titles shown one after another.
   var typingTexts = [
