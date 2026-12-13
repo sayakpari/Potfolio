@@ -1,16 +1,16 @@
 /* ============================================================
    SITE CONTENT: edit ONLY this file to update your portfolio.
-   Empty "" or [] = that feature is hidden on the site.
+   Empty "" or [] or false = that feature is hidden on the site.
    After editing: run  node tools/generate.js  (updates resume.json, vCard, QR)
    then: git add . -> git commit -m "content: ..." -> git push
    ============================================================ */
 window.SITE_DATA = {
 
   site: {
-    url: "https://sayakpari.github.io/Potfolio/",   // change once if you move to sayakpari.github.io or a custom domain, then run tools/generate.js
-    googleAnalyticsId: "",                          // e.g. "G-XXXXXXX". Empty = no analytics
-    formspreeId: "",                                // e.g. "xyzabcd" from formspree.io. Empty = form hidden
-    showGithubGraph: false,                         // true only when your GitHub graph shows regular activity
+    url: "https://sayakpari.github.io/Potfolio/",   // change if you move to sayakpari.github.io or a custom domain, then run tools/generate.js
+    googleAnalyticsId: "",       // e.g. "G-XXXXXXX". Empty = no analytics
+    formspreeId: "",             // from formspree.io. Empty = on-page form hidden
+    showGithubGraph: false,      // FEATURE: GitHub activity graph. true when your graph shows regular activity
     githubUser: "sayakpari"
   },
 
@@ -21,11 +21,11 @@ window.SITE_DATA = {
     status: "Available now · Open to work · Immediate joiner · Open to relocate anywhere in India",
     location: "Hyderabad, Telangana, India",
     email: "sayakpari@gmail.com",
-    phone: "",                    // optional, only used in the downloadable contact card. Empty = left out
+    phone: "",                   // optional, only for the downloadable contact card
     heroImage: "assets/images/profile-hero.png",
     aboutImage: "assets/images/profile-about.png",
     lookingFor: ["Software Engineer", "Full Stack Developer", "MERN Stack Developer", "Associate Software Engineer", "Graduate Engineer Trainee"],
-    highlights: [                 // shown in the 60-second recruiter summary
+    highlights: [
       "2 completed full-stack MERN projects, 1 AI project in progress",
       "132 automated tests written for Smart Campus",
       "Secure APIs: JWT with refresh tokens, role-based access, rate limiting",
@@ -37,9 +37,9 @@ window.SITE_DATA = {
       medium: "https://medium.com/@sayakpari",
       newsletter: "https://www.linkedin.com/in/sayakpari/recent-activity/newsletter/",
       googleForm: "https://docs.google.com/forms/d/e/1FAIpQLSfJEuTGad5Rw0-e7iHsSFHe_hfEKqaW5e7W0mlk9apxL8stgA/viewform",
-      codingProfile: ""
+      codingProfile: ""          // FEATURE: coding profile. e.g. "https://leetcode.com/u/sayakpari/"
     },
-    codingSolved: ""
+    codingSolved: ""             // FEATURE: coding profile. e.g. "250"
   },
 
   resume: { file: "assets/docs/sayak-pari-resume.pdf", downloadName: "Sayak-Pari-Resume.pdf" },
@@ -52,38 +52,17 @@ window.SITE_DATA = {
     { when: "Now",  title: "AI Invoice Manager", text: "Python, FastAPI, Gemini and RAG", current: true }
   ],
 
-  currentlyLearning: {
-    title: "AI Invoice Manager",
-    tech: ["FastAPI", "RAG", "Gemini API"],
-    progress: 65,
-    note: "Backend and AI service done · React frontend in progress"
-  },
-
-  skillGroups: [
-    { group: "Languages", items: [
-      { name: "Java", usedIn: ["DSA practice", "Coding tests"] },
-      { name: "JavaScript (ES6+)", usedIn: ["JobTrack", "Smart Campus", "AI Invoice Manager"] },
-      { name: "Python", usedIn: ["AI Invoice Manager"], level: "Learning" },
-      { name: "C", usedIn: ["College coursework"] },
-      { name: "SQL", usedIn: ["DBMS coursework"] } ] },
-    { group: "Frontend", items: [
-      { name: "React + Vite", usedIn: ["JobTrack", "Smart Campus", "AI Invoice Manager"] },
-      { name: "HTML, CSS, Tailwind, Bootstrap", usedIn: ["JobTrack", "This portfolio"] } ] },
-    { group: "Backend", items: [
-      { name: "Node.js + Express", usedIn: ["JobTrack", "Smart Campus", "AI Invoice Manager"] },
-      { name: "REST APIs, JWT, role-based access", usedIn: ["Smart Campus"] },
-      { name: "FastAPI", usedIn: ["AI Invoice Manager"], level: "Learning" } ] },
-    { group: "Databases", items: [
-      { name: "MongoDB + Mongoose + Atlas", usedIn: ["JobTrack", "Smart Campus", "AI Invoice Manager"] },
-      { name: "MySQL", usedIn: ["DBMS coursework"] } ] },
-    { group: "AI", items: [
-      { name: "Gemini API, RAG, OCR", usedIn: ["AI Invoice Manager"], level: "Learning" } ] },
-    { group: "Testing & Tools", items: [
-      { name: "Jest + Supertest", usedIn: ["JobTrack", "Smart Campus (132 tests)"] },
-      { name: "Git, GitHub, GitHub Actions, Postman, JIRA", usedIn: ["All projects"] },
-      { name: "Vercel, Render, GitHub Pages", usedIn: ["JobTrack", "This portfolio"] } ] }
+  // SKILLS: shown as a "stack timeline", top to bottom like a real app.
+  // learning: true = small yellow "Learning" pill. current: true = hollow dot (layer still being learned).
+  skillLayers: [
+    { layer: "Frontend",    hint: "what users see",     items: [ {name:"React"}, {name:"Vite"}, {name:"HTML / CSS"}, {name:"Tailwind"}, {name:"Bootstrap"} ] },
+    { layer: "Backend",     hint: "APIs and security",  items: [ {name:"Node.js"}, {name:"Express"}, {name:"REST APIs"}, {name:"JWT auth"}, {name:"Rate limiting"} ] },
+    { layer: "Databases",   hint: "where data lives",   items: [ {name:"MongoDB"}, {name:"Mongoose"}, {name:"MySQL"} ] },
+    { layer: "AI",          hint: "currently learning", current: true, items: [ {name:"Python", learning:true}, {name:"FastAPI", learning:true}, {name:"Gemini API", learning:true}, {name:"RAG"} ] },
+    { layer: "Test & ship", hint: "quality and deploy", items: [ {name:"Jest"}, {name:"Supertest"}, {name:"Git"}, {name:"GitHub Actions"}, {name:"Vercel"}, {name:"Render"} ] }
   ],
-  fundamentals: ["OOP", "Data Structures & Algorithms", "DBMS", "Computer Networks", "Operating Systems"],
+  languages: ["Java", "JavaScript", "Python", "C", "SQL"],
+  fundamentals: ["OOP", "DSA", "DBMS", "Computer Networks", "Operating Systems"],
 
   education: [
     { years: "2021–2025", title: "B.Tech in Computer Science and Business Systems (CSBS)", place: "Netaji Subhash Engineering College, Kolkata" },
@@ -91,6 +70,15 @@ window.SITE_DATA = {
     { years: "2019", title: "Secondary (Class 10)", place: "Gama Chakai A K Vidyapith" }
   ],
 
+  currentlyLearning: {
+    title: "AI Invoice Manager",
+    tech: ["FastAPI", "RAG", "Gemini API"],
+    progress: 65,
+    note: "Backend and AI service done · React frontend in progress"
+  },
+
+  // PROJECTS. tags: "mern" and/or "ai" (filter buttons).
+  // FEATURES: architecture = diagram on the card; demoVideo = "Watch demo" button; screenshot, live, github = shown when set.
   projects: [
     {
       title: "JobTrack", status: "Completed", tags: ["mern"],
@@ -163,9 +151,7 @@ window.SITE_DATA = {
     }
   ],
 
-  certifications: [],   // ONLY real ones: { name: "", issuer: "", year: "", url: "" }
+  certifications: [],   // FEATURE: certifications. ONLY real ones: { name: "", issuer: "", year: "", url: "" }
   recommendations: [],  // ONLY real ones: { quote: "", name: "", role: "", url: "" }
-  // Measured 13 Dec 2026: Lighthouse 13.8, mobile, median of 3 runs. Re-check on the live site
-  // (https://pagespeed.web.dev) and update, or set back to {} to hide the badges.
-  lighthouse: { performance: 90, accessibility: 100, bestPractices: 100, seo: 100 }
+  lighthouse: {}        // ONLY from a real run: { performance: 95, accessibility: 100, bestPractices: 100, seo: 100 }
 };

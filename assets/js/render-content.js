@@ -152,19 +152,29 @@
     if (has(site.formspreeId)) show($('#contact-form-wrap'));
   }
 
-  /* ---------- looking-for strip ---------- */
+  /* ---------- looking-for band (full width, under the hero) ---------- */
 
   function renderLookingFor() {
     var box = $('#looking-for');
     if (!box || !has(P.lookingFor)) return;
-    var pills = el('ul', { class: 'pill-list', 'aria-label': 'Roles I am looking for' },
-      P.lookingFor.filter(has).map(function (r) { return el('li', { class: 'pill', text: r }); }));
-    var card = el('div', { class: 'resume-wrap looking-for ftco-animate' }, [
-      el('span', { class: 'looking-for-label', text: 'Looking for' }),
-      pills,
-      el('span', { class: 'looking-for-note', text: 'Immediate joiner · Open to relocate anywhere in India' })
-    ]);
-    box.appendChild(card);
+    var pills = el('ul', { class: 'lf-pills', 'aria-label': 'Roles I am looking for' },
+      P.lookingFor.filter(has).map(function (r, i) {
+        return el('li', { class: 'lf-pill', style: '--i:' + i, text: r });
+      }));
+    box.appendChild(el('div', { class: 'container' }, [
+      el('div', { class: 'looking-for' }, [
+        el('span', { class: 'lf-label' }, [el('span', { class: 'icon-briefcase', 'aria-hidden': 'true' }), ' Looking for']),
+        pills,
+        el('span', { class: 'lf-note' }, [
+          el('span', { class: 'status-dot', 'aria-hidden': 'true' }),
+          el('span', { class: 'lf-note-text' }, [
+            el('span', { text: 'Immediate joiner' }),
+            el('span', { class: 'lf-note-sep', text: ' · ' }),
+            el('span', { text: 'Open to relocate anywhere in India' })
+          ])
+        ])
+      ])
+    ]));
     show(box);
   }
 
@@ -190,59 +200,65 @@
     $all('#ftco-nav a[href="' + hash + '"]').forEach(function (a) { hide(a.closest('li')); });
   }
 
-  /* ---------- skills, fundamentals, currently learning ---------- */
+  /* ---------- skills: "stack timeline" ---------- */
 
   function renderSkills() {
-    var grid = $('#skills-grid');
-    if (grid && has(D.skillGroups)) {
-      D.skillGroups.forEach(function (g) {
-        if (!has(g.items)) return;
-        var items = el('ul', { class: 'skill-list' }, g.items.filter(function (i) { return has(i.name); }).map(function (i) {
-          var head = el('div', { class: 'skill-name' }, [
-            el('span', { text: i.name }),
-            has(i.level) ? el('span', { class: 'pill pill-small', text: i.level }) : null
-          ]);
-          var used = has(i.usedIn) ? el('div', { class: 'used-in' }, [el('span', { class: 'used-in-label', text: 'Used in' })].concat(
-            i.usedIn.filter(has).map(function (u) { return el('span', { class: 'used-tag', text: u }); }))) : null;
-          return el('li', { class: 'skill-item' }, [head, used]);
-        }));
-        grid.appendChild(el('div', { class: 'col-md-6 d-flex' }, [
-          el('div', { class: 'resume-wrap skill-card ftco-animate w-100' }, [
-            el('h2', { class: 'skill-group-title', text: g.group || '' }),
-            items
-          ])
-        ]));
+    var box = $('#skills-stack');
+    if (!box) return;
+    var layers = (D.skillLayers || []).filter(function (l) { return has(l.layer) && has(l.items); });
+    if (layers.length) {
+      box.appendChild(el('ol', { class: 'stack-list' }, layers.map(function (l, i) {
+        return el('li', { class: 'stack-row' + (l.current ? ' is-current' : ''), style: '--i:' + i }, [
+          el('span', { class: 'stack-dot', 'aria-hidden': 'true' }),
+          el('div', { class: 'stack-layer' }, [
+            el('h3', { class: 'stack-name', text: l.layer }),
+            has(l.hint) ? el('span', { class: 'stack-hint', text: l.hint }) : null
+          ]),
+          el('ul', { class: 'stack-chips', 'aria-label': l.layer + ' skills' }, l.items.filter(function (it) { return has(it.name); }).map(function (it) {
+            return el('li', { class: 'stack-chip' }, [
+              it.name,
+              it.learning ? el('span', { class: 'stack-learning', text: 'Learning' }) : null
+            ]);
+          }))
+        ]);
+      })));
+    }
+    var extra = [];
+    if (has(D.languages)) extra.push(el('span', null, [el('strong', { text: 'Languages: ' }), D.languages.filter(has).join(' · ')]));
+    if (has(D.fundamentals)) extra.push(el('span', null, [el('strong', { text: 'Fundamentals: ' }), D.fundamentals.filter(has).join(' · ')]));
+    if (extra.length) {
+      var line = el('p', { class: 'stack-extra mb-0' });
+      extra.forEach(function (part, i) {
+        if (i) line.appendChild(el('span', { class: 'stack-sep', 'aria-hidden': 'true', text: '|' }));
+        line.appendChild(part);
       });
+      box.appendChild(line);
     }
+    if (layers.length || extra.length) show(box);
+  }
 
-    var extra = $('#skills-extra');
-    if (!extra) return;
-    if (has(D.fundamentals)) {
-      extra.appendChild(el('div', { class: 'col-lg-6 d-flex' }, [
-        el('div', { class: 'resume-wrap ftco-animate w-100' }, [
-          el('h2', { class: 'skill-group-title', text: 'CS fundamentals' }),
-          el('ul', { class: 'pill-list' }, D.fundamentals.filter(has).map(function (f) { return el('li', { class: 'pill pill-grey', text: f }); }))
-        ])
-      ]));
-    }
+  /* ---------- "currently learning" card (under the projects) ---------- */
+
+  function renderLearning() {
+    var box = $('#learning-row');
     var L = D.currentlyLearning || {};
-    if (has(L.title)) {
-      var pct = Math.max(0, Math.min(100, parseInt(L.progress, 10) || 0));
-      extra.appendChild(el('div', { class: 'col-lg-6 d-flex' }, [
-        el('div', { class: 'resume-wrap learning-card ftco-animate w-100' }, [
-          el('span', { class: 'learning-label', text: 'Currently learning' }),
-          el('h2', { class: 'skill-group-title', text: L.title }),
-          has(L.tech) ? el('ul', { class: 'pill-list' }, L.tech.filter(has).map(function (t) { return el('li', { class: 'pill pill-small', text: t }); })) : null,
-          has(L.progress) ? el('div', { class: 'learning-progress' }, [
-            el('div', { class: 'progress', role: 'progressbar', 'aria-label': 'Progress on ' + L.title, 'aria-valuenow': String(pct), 'aria-valuemin': '0', 'aria-valuemax': '100' }, [
-              el('div', { class: 'progress-bar', style: 'width:' + pct + '%' })
-            ]),
-            el('span', { class: 'learning-pct', text: pct + '%' })
-          ]) : null,
-          has(L.note) ? el('p', { class: 'learning-note mb-0', text: L.note }) : null
-        ])
-      ]));
-    }
+    if (!box || !has(L.title)) return;
+    var pct = Math.max(0, Math.min(100, parseInt(L.progress, 10) || 0));
+    box.appendChild(el('div', { class: 'resume-wrap learning-card ftco-animate' }, [
+      el('div', { class: 'learning-head' }, [
+        el('span', { class: 'learning-label', text: 'Currently learning' }),
+        el('h2', { class: 'learning-title', text: L.title }),
+        has(L.tech) ? el('ul', { class: 'pill-list' }, L.tech.filter(has).map(function (t) { return el('li', { class: 'pill pill-small', text: t }); })) : null
+      ]),
+      has(L.progress) ? el('div', { class: 'learning-progress' }, [
+        el('div', { class: 'progress', role: 'progressbar', 'aria-label': 'Progress on ' + L.title, 'aria-valuenow': String(pct), 'aria-valuemin': '0', 'aria-valuemax': '100' }, [
+          el('div', { class: 'progress-bar', style: 'width:' + pct + '%' })
+        ]),
+        el('span', { class: 'learning-pct', text: pct + '%' })
+      ]) : null,
+      has(L.note) ? el('p', { class: 'learning-note mb-0', text: L.note }) : null
+    ]));
+    show(box);
   }
 
   /* ---------- education ---------- */
@@ -277,22 +293,32 @@
       var tags = (p.tags || []).filter(has).map(function (t) { return String(t).toLowerCase(); });
       tags.forEach(function (t) { if (tagsInUse.indexOf(t) === -1) tagsInUse.push(t); });
 
+      // Always visible: architecture diagram and action buttons
+      var arch = null;
+      if (has(p.architecture)) {
+        var flow = [];
+        // Each step keeps its arrow, so a wrapped line never ends with a dangling arrow.
+        p.architecture.filter(has).forEach(function (step, i) {
+          flow.push(el('li', { class: 'arch-step' }, [
+            i > 0 ? el('span', { class: 'arch-arrow', 'aria-hidden': 'true', text: '→' }) : null,
+            el('span', { class: 'arch-box' + (/\bAI\b|gemini|llm/i.test(step) ? ' is-ai' : ''), text: step })
+          ]));
+        });
+        arch = el('div', { class: 'arch' }, [
+          el('h3', { class: 'detail-label', text: 'Architecture' }),
+          el('ol', { class: 'arch-flow', 'aria-label': 'How the parts connect, in order' }, flow)
+        ]);
+      }
+
+      var buttons = [];
+      if (has(p.live)) buttons.push(externalLink(p.live, 'Live demo ↗', 'btn btn-primary py-2 px-3'));
+      if (has(p.demoVideo)) buttons.push(externalLink(p.demoVideo, 'Watch demo ▶', 'btn btn-outline-yellow py-2 px-3'));
+      if (has(p.github)) buttons.push(externalLink(p.github, 'GitHub →', 'btn btn-outline-yellow py-2 px-3'));
+
       // Details inside the collapse
       var details = [];
       if (has(p.summary)) details.push(el('p', { class: 'mt-4', text: p.summary }));
       if (has(p.points)) details.push(el('ul', null, p.points.filter(has).map(function (pt) { return el('li', { text: pt }); })));
-
-      if (has(p.architecture)) {
-        var flow = [];
-        p.architecture.filter(has).forEach(function (step, i) {
-          if (i > 0) flow.push(el('li', { class: 'arch-arrow', 'aria-hidden': 'true', text: '→' }));
-          flow.push(el('li', { class: 'arch-box', text: step }));
-        });
-        details.push(el('div', { class: 'arch' }, [
-          el('h3', { class: 'detail-label', text: 'Architecture' }),
-          el('ol', { class: 'arch-flow', 'aria-label': 'How the parts connect, in order' }, flow)
-        ]));
-      }
 
       var cs = p.caseStudy || {};
       var csRows = [['Problem', cs.problem], ['Hardest part', cs.challenge], ['Learned', cs.learned]].filter(function (r) { return has(r[1]); });
@@ -301,12 +327,6 @@
           return acc.concat([el('dt', { text: r[0] }), el('dd', { text: r[1] })]);
         }, [])));
       }
-
-      var buttons = [];
-      if (has(p.live)) buttons.push(externalLink(p.live, 'Live demo ↗', 'btn btn-primary py-2 px-3'));
-      if (has(p.github)) buttons.push(externalLink(p.github, 'GitHub →', 'btn btn-primary py-2 px-3'));
-      if (has(p.demoVideo)) buttons.push(externalLink(p.demoVideo, 'Watch demo ▶', 'btn btn-white btn-outline-white py-2 px-3'));
-      if (buttons.length) details.push(el('p', { class: 'project-buttons mb-0' }, buttons));
       if (has(p.note)) details.push(el('p', { class: 'project-note mb-0', text: p.note }));
 
       var card = el('article', { class: 'resume-wrap project-card w-100' }, [
@@ -314,7 +334,9 @@
         has(p.status) ? el('span', { class: 'date', text: p.status }) : null,
         el('h2', { text: p.title }),
         has(p.tech) ? el('span', { class: 'position', text: p.tech.filter(has).join(' · ') }) : null,
-        el('div', { class: 'collapse', id: id }, details),
+        arch,
+        buttons.length ? el('p', { class: 'project-buttons mb-0' }, buttons) : null,
+        details.length ? el('div', { class: 'collapse', id: id }, details) : null,
         details.length ? el('p', { class: 'mt-3 mb-0' }, [
           el('button', {
             type: 'button', class: 'btn btn-white btn-outline-white py-2 px-3 project-toggle',
@@ -465,8 +487,8 @@
 
   /* ---------- run every part on its own, so one bad entry cannot blank the page ---------- */
 
-  [renderProfile, renderLookingFor, renderJourney, renderSkills, renderEducation,
-   renderProjects, renderBlogs, renderCredentials, renderActivity, renderLighthouse].forEach(function (fn) {
+  [renderProfile, renderLookingFor, renderJourney, renderProjects, renderLearning,
+   renderSkills, renderEducation, renderBlogs, renderCredentials, renderActivity, renderLighthouse].forEach(function (fn) {
     try { fn(); }
     catch (err) { if (window.console) console.error('[render-content] ' + fn.name + ' failed:', err); }
   });

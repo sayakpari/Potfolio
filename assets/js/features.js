@@ -1,7 +1,7 @@
 /*
  * features.js
  * Interactive extras, all driven by window.SITE_DATA (assets/data/site-data.js):
- *   typing animation, scroll progress bar, smooth scrolling, project filter + "Read more",
+ *   typing animation, scroll progress bar, staggered reveals, smooth scrolling, project filter + "Read more",
  *   copy email, 60-second recruiter summary, QR dialog, command menu (Ctrl+K), share,
  *   quick answers, live GitHub status, contact form (Formspree), Google Analytics,
  *   "last updated" date.
@@ -129,6 +129,8 @@
     setTimeout(fix, 1600);
   }
 
+  window.spScrollToSection = scrollToSection;   // used by main.js for the navbar links
+
   /* ---------- 1. typing animation (runs once, also in the carousel's copies) ---------- */
 
   function typing() {
@@ -168,6 +170,23 @@
       if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
     }, { passive: true });
     update();
+  }
+
+  /* ---------- 2b. staggered reveal: looking-for pills, skill rows ---------- */
+
+  function staggeredReveal() {
+    if (reduceMotion || !('IntersectionObserver' in window)) return;   // content simply shows
+    $all('#looking-for, #skills-stack').forEach(function (box) {
+      if (box.hidden) return;
+      box.classList.add('reveal-ready');
+      var io = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (en) { return en.isIntersecting; })) return;
+        io.disconnect();
+        // next frame, so the hidden state is painted first and the transition runs
+        window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { box.classList.add('is-in'); }); });
+      }, { threshold: 0.2 });
+      io.observe(box);
+    });
   }
 
   /* ---------- 3. links that scroll inside the page ---------- */
@@ -274,14 +293,11 @@
     return text.slice(0, text.lastIndexOf(' ', max)).replace(/[,:;]$/, '') + '…';
   }
 
-  function keySkills() {
-    var out = [];
-    (D.skillGroups || []).forEach(function (g) {
-      (g.items || []).slice(0, 2).forEach(function (i) {
-        if (has(i.name) && i.level !== 'Learning' && out.length < 8) out.push(i.name);
-      });
+  // One line per skill layer: "Frontend: React · Vite · ..."
+  function skillLines() {
+    return (D.skillLayers || []).filter(function (l) { return has(l.layer) && has(l.items); }).map(function (l) {
+      return { layer: l.layer, items: l.items.filter(function (i) { return has(i.name); }).map(function (i) { return i.name + (i.learning ? ' (learning)' : ''); }) };
     });
-    return out;
   }
 
   function buildSummary() {
@@ -320,10 +336,12 @@
     ]));
     body.appendChild(grid);
 
-    var skills = keySkills();
+    var skills = skillLines();
     if (skills.length) body.appendChild(el('div', { class: 'summary-skills' }, [
-      el('h3', { class: 'detail-label', text: 'Key skills' }),
-      el('ul', { class: 'pill-list' }, skills.map(function (s) { return el('li', { class: 'pill pill-small', text: s }); }))
+      el('h3', { class: 'detail-label', text: 'Skills' }),
+      el('ul', { class: 'summary-stack' }, skills.map(function (l) {
+        return el('li', null, [el('strong', { text: l.layer + ': ' }), l.items.join(' · ')]);
+      }))
     ]));
     if (has(P.location)) body.appendChild(el('p', { class: 'summary-location' }, [el('span', { class: 'icon-map-signs', 'aria-hidden': 'true' }), ' ' + P.location]));
     body.appendChild(el('div', { class: 'summary-actions' }, actions));
@@ -371,11 +389,15 @@
 
   function buildCommands() {
     var list = [];
-    $all('#ftco-nav .nav-link').forEach(function (a) {
-      var li = a.closest('li');
-      if (li && li.hidden) return;
-      var name = a.textContent.trim();
-      list.push({ label: 'Go to ' + name, hint: 'Section', keywords: name, run: function () { scrollToSection(a.getAttribute('href')); } });
+    // Every section, including the ones that are not in the navbar. Hidden sections are skipped.
+    [['About', '#about-section', 'profile bio'], ['Journey', '#journey-section', 'timeline history'],
+     ['Projects', '#project-section', 'work portfolio apps'], ['Skills', '#skills-section', 'stack tech'],
+     ['Education', '#education-section', 'degree college school'], ['Blogs', '#blogs-section', 'articles writing medium'],
+     ['Credentials', '#credentials-section', 'certifications recommendations'], ['Activity', '#activity-section', 'github coding'],
+     ['Contact', '#contact-section', 'email reach hire']].forEach(function (s) {
+      var node = document.querySelector(s[1]);
+      if (!node || node.hidden || node.closest('[hidden]')) return;
+      list.push({ label: 'Go to ' + s[0], hint: 'Section', keywords: s[2], run: function () { scrollToSection(s[1]); } });
     });
     var R = D.resume || {};
     if (has(R.file)) list.push({ label: 'Download resume', hint: 'PDF', keywords: 'cv pdf', run: function () {
@@ -453,7 +475,7 @@
     });
 
     var isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-    if (isMac) $all('.cmdk-chip kbd:first-child').forEach(function (k) { k.textContent = '⌘'; });
+    if (isMac) $all('.js-mod-key').forEach(function (k) { k.textContent = '⌘'; });
 
     document.addEventListener('keydown', function (e) {
       var tag = (e.target && e.target.tagName) || '';
@@ -492,9 +514,9 @@
       return a;
     }
     if (/(stack|skill|tech|language|framework|tool|know)/.test(q)) {
-      return (D.skillGroups || []).filter(function (g) { return has(g.items); }).map(function (g) {
-        return g.group + ': ' + g.items.map(function (i) { return i.name + (i.level === 'Learning' ? ' (learning)' : ''); }).join(', ') + '. ';
-      });
+      var lines = skillLines().map(function (l) { return l.layer + ': ' + l.items.join(', ') + '. '; });
+      if (has(D.languages)) lines.push('Languages: ' + D.languages.join(', ') + '.');
+      return lines;
     }
     if (/(built|build|project|made|make|portfolio|app|work)/.test(q)) {
       var out = [name + ' has built ' + projects.length + ' project' + (projects.length === 1 ? '' : 's') + ': '];
@@ -757,7 +779,7 @@
     });
   }
 
-  [[typing, 'typing'], [scrollProgress, 'scrollProgress'], [inPageLinks, 'inPageLinks'], [projects, 'projects'],
+  [[typing, 'typing'], [scrollProgress, 'scrollProgress'], [staggeredReveal, 'staggeredReveal'], [inPageLinks, 'inPageLinks'], [projects, 'projects'],
    [actions, 'actions'], [commandMenu, 'commandMenu'], [chat, 'chat'], [githubStatus, 'githubStatus'],
    [contactForm, 'contactForm'], [analytics, 'analytics'], [lastUpdated, 'lastUpdated']].forEach(function (f) { safe(f[0], f[1]); });
 })();

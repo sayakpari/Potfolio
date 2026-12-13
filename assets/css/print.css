@@ -22,7 +22,7 @@ html, body {
 
 /* Hide everything that only makes sense on screen */
 #ftco-navbar, #scroll-progress, .skip-link, #ftco-loader,
-.btn, button, .cmdk-chip, .project-filters,
+.btn, button, .nav-resume, .project-filters, .cmdk-hint-line,
 .chat-fab, .chat-panel, .sp-toast, dialog,
 #section-counter, #google-form-cta, .ftco-footer-social,
 .typing-animation, .status-dot, .heading-section h1.big,
@@ -30,8 +30,20 @@ html, body {
 .overlay, .js-hero-image, .about-img, .journey-dot,
 noscript { display: none !important; }
 
-/* Fade-in elements must be visible on paper */
-.ftco-animate { opacity: 1 !important; visibility: visible !important; }
+/* Fade-in elements must be visible on paper (also the staggered pills and skill rows) */
+.ftco-animate, .lf-pill, .stack-row { opacity: 1 !important; visibility: visible !important; transform: none !important; }
+
+/* Looking-for band and skills timeline: plain and compact */
+.looking-for-band { border: 0 !important; }
+.looking-for { min-height: 0 !important; padding: 0 0 6pt !important; gap: 4pt 8pt !important; }
+.stack-dot, .stack-row::before, .stack-sep { display: none !important; }
+.stack-row { padding: 3pt 0 !important; gap: 10pt !important; }
+.stack-layer { flex: 0 0 90pt !important; }
+.stack-name { font-size: 10.5pt !important; font-weight: 700 !important; }
+.stack-hint { display: none !important; }
+.stack-chips { gap: 4pt !important; }
+.stack-chip { padding: 1pt 5pt !important; font-size: 9.5pt !important; }
+.stack-extra span { display: block; }
 
 /* Hero becomes a simple header */
 #home-section, .hero, .owl-carousel, .owl-stage-outer, .slider-item, .slider-text, .one-forth {
@@ -71,7 +83,7 @@ noscript { display: none !important; }
 .resume-wrap h2 { font-size: 12pt !important; margin: 2pt 0 !important; }
 .resume-wrap .date { font-size: 11pt !important; font-weight: 700; }
 .resume-wrap .position { font-size: 8.5pt !important; letter-spacing: 1px !important; }
-.pill, .used-tag, .arch-box { border: 1px solid #999 !important; }
+.pill, .lf-pill, .stack-chip, .arch-box { border: 1px solid #999 !important; }
 .journey { display: block !important; }
 .journey::before { display: none !important; }
 .journey-item { display: inline-block; width: 32%; padding: 0 0 6pt !important; text-align: left !important; vertical-align: top; }

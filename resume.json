@@ -52,49 +52,71 @@
   ],
   "skills": [
     {
-      "name": "Languages",
-      "keywords": [
-        "Java",
-        "JavaScript (ES6+)",
-        "Python (learning)",
-        "C",
-        "SQL"
-      ]
-    },
-    {
       "name": "Frontend",
       "keywords": [
-        "React + Vite",
-        "HTML, CSS, Tailwind, Bootstrap"
+        "React",
+        "Vite",
+        "HTML / CSS",
+        "Tailwind",
+        "Bootstrap"
       ]
     },
     {
       "name": "Backend",
       "keywords": [
-        "Node.js + Express",
-        "REST APIs, JWT, role-based access",
-        "FastAPI (learning)"
+        "Node.js",
+        "Express",
+        "REST APIs",
+        "JWT auth",
+        "Rate limiting"
       ]
     },
     {
       "name": "Databases",
       "keywords": [
-        "MongoDB + Mongoose + Atlas",
+        "MongoDB",
+        "Mongoose",
         "MySQL"
       ]
     },
     {
       "name": "AI",
       "keywords": [
-        "Gemini API, RAG, OCR (learning)"
+        "Python (learning)",
+        "FastAPI (learning)",
+        "Gemini API (learning)",
+        "RAG"
       ]
     },
     {
-      "name": "Testing & Tools",
+      "name": "Test & ship",
       "keywords": [
-        "Jest + Supertest",
-        "Git, GitHub, GitHub Actions, Postman, JIRA",
-        "Vercel, Render, GitHub Pages"
+        "Jest",
+        "Supertest",
+        "Git",
+        "GitHub Actions",
+        "Vercel",
+        "Render"
+      ]
+    },
+    {
+      "name": "Languages",
+      "keywords": [
+        "Java",
+        "JavaScript",
+        "Python",
+        "C",
+        "SQL"
+      ]
+    },
+    {
+      "name": "Fundamentals",
+      "keywords": [
+        "OOP",
+        "DSA",
+        "DBMS",
+        "Computer Networks",
+        "Operating Systems"
       ]
     }
   ],

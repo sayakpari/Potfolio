@@ -60,6 +60,10 @@ if (currentYearElement) {
 		$(document).on('click', '#ftco-nav a[href^="#"]', function (event) {
 	    event.preventDefault();
 
+	    // features.js scrolls and then corrects for the navbar turning "fixed" part-way down
+	    // (otherwise phones land with the section's top under the navbar).
+	    if (window.spScrollToSection) { window.spScrollToSection(this.getAttribute('href')); return; }
+
 	    // Phones: close the open menu first, so it does not stay over the page
 	    // and its height does not push the scroll past the section.
 	    var $menu = $('#ftco-nav');

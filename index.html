@@ -89,16 +89,13 @@
 
         <div class="collapse navbar-collapse" id="ftco-nav">
           <ul class="navbar-nav nav ml-auto">
-            <li class="nav-item"><a href="#home-section" class="nav-link"><span>Home</span></a></li>
             <li class="nav-item"><a href="#about-section" class="nav-link"><span>About</span></a></li>
-            <li class="nav-item"><a href="#journey-section" class="nav-link"><span>Journey</span></a></li>
-            <li class="nav-item"><a href="#resume-section" class="nav-link"><span>Resume</span></a></li>
-            <li class="nav-item"><a href="#skills-section" class="nav-link"><span>Skills</span></a></li>
             <li class="nav-item"><a href="#project-section" class="nav-link"><span>Projects</span></a></li>
+            <li class="nav-item"><a href="#skills-section" class="nav-link"><span>Skills</span></a></li>
             <li class="nav-item"><a href="#blogs-section" class="nav-link"><span>Blogs</span></a></li>
             <li class="nav-item"><a href="#contact-section" class="nav-link"><span>Contact</span></a></li>
           </ul>
-          <button type="button" class="cmdk-chip d-none d-lg-inline-flex" data-action="command-menu" aria-label="Open the quick menu (Ctrl+K)" aria-keyshortcuts="Control+K Meta+K"><kbd>Ctrl</kbd><kbd>K</kbd></button>
+          <a href="assets/docs/sayak-pari-resume.pdf" download="Sayak-Pari-Resume.pdf" class="nav-resume js-resume-link">Resume <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </nav>
@@ -137,7 +134,7 @@
     </section>
 
     <!-- ==================== LOOKING FOR (from profile.lookingFor) ==================== -->
-    <div class="container looking-for-wrap" id="looking-for" hidden></div>
+    <div class="looking-for-band" id="looking-for" hidden></div>
 
     <!-- ==================== ABOUT ==================== -->
     <section class="ftco-about img ftco-section ftco-no-pb" id="about-section">
@@ -226,70 +223,6 @@
       </div>
     </section>
 
-    <!-- ==================== RESUME, SKILLS, EDUCATION ==================== -->
-    <section class="ftco-section ftco-no-pb" id="resume-section">
-      <div class="container">
-        <div class="row justify-content-center mb-3">
-          <div class="col-md-10 heading-section text-center ftco-animate">
-            <h1 class="big big-2" aria-hidden="true">Resume</h1>
-            <h2 class="mb-4">Resume</h2>
-            <p>
-              Software developer with a B.Tech in Computer Science and Business Systems (2025), focused on full-stack web development with the MERN stack and AI-powered applications. Built and tested production-style projects with secure REST APIs, JWT authentication, automated tests and cloud deployment. Strong in Java and Data Structures &amp; Algorithms.
-            </p>
-          </div>
-        </div>
-        <div class="row mb-5">
-          <div class="col-12 ftco-animate"><div class="underline"></div></div>
-        </div>
-
-        <section id="skills-section" class="pt-4">
-          <div class="row">
-            <div class="col-12 text-center ftco-animate">
-              <h3 class="sub-heading">Skills</h3>
-              <div class="underline"></div>
-            </div>
-          </div>
-          <br>
-
-          <!-- One card per skill group (skillGroups in site-data.js) -->
-          <div class="row" id="skills-grid"></div>
-          <noscript><p>Java, JavaScript, Python, React, Node.js, Express, MongoDB, MySQL, FastAPI, Jest, Git and GitHub.</p></noscript>
-
-          <div class="row" id="skills-extra"></div>
-
-          <!-- Tools & technologies row (no percentages). To add one, insert " &middot; Name" in the list. -->
-          <div class="row">
-            <div class="col-md-12">
-              <div class="resume-wrap ftco-animate">
-                <h2>Tools &amp; Technologies</h2>
-                <span class="position">REST APIs &middot; JWT Auth &middot; FastAPI &middot; Gemini API &middot; RAG &middot; Jest/API Testing &middot; Git &amp; GitHub &middot; Vercel &middot; Render &middot; MongoDB Atlas &middot; Postman</span>
-              </div>
-            </div>
-          </div>
-
-          <br>
-          <br>
-
-          <div class="row">
-            <div class="col-12 text-center ftco-animate">
-              <h3 class="sub-heading">Education</h3>
-              <div class="underline"></div>
-            </div>
-          </div>
-          <br>
-
-          <div class="row" id="education-row"></div>
-          <noscript><p>B.Tech in Computer Science and Business Systems (CSBS), Netaji Subhash Engineering College, Kolkata, 2021–2025.</p></noscript>
-
-          <div class="row justify-content-center mt-5">
-            <div class="col-md-6 text-center ftco-animate">
-              <p><a href="assets/docs/sayak-pari-resume.pdf" download="Sayak-Pari-Resume.pdf" class="btn btn-primary py-4 px-5 js-resume-link">Download Resume</a></p>
-            </div>
-          </div>
-        </section>
-      </div>
-    </section>
-
     <!-- ==================== PROJECTS (from projects[]) ==================== -->
     <section class="ftco-section" id="project-section">
       <div class="container">
@@ -312,6 +245,45 @@
           Smart Campus (completed): a MERN university management system with 132 automated tests.
           AI Invoice Manager (in progress): invoice data extraction with Gemini, FastAPI and RAG.</p>
         </noscript>
+
+        <!-- "Currently learning" card (from currentlyLearning in site-data.js) -->
+        <div id="learning-row" hidden></div>
+      </div>
+    </section>
+
+    <!-- ==================== SKILLS AND EDUCATION ==================== -->
+    <section class="ftco-section ftco-no-pt ftco-no-pb" id="resume-section">
+      <div class="container">
+        <div id="skills-section">
+          <div class="row mb-5">
+            <div class="col-12 text-center ftco-animate">
+              <h2 class="sub-heading">Skills</h2>
+              <div class="underline"></div>
+            </div>
+          </div>
+
+          <!-- Stack timeline (skillLayers, languages and fundamentals in site-data.js) -->
+          <div class="resume-wrap stack ftco-animate" id="skills-stack" hidden></div>
+          <noscript><p>Frontend: React, Vite, HTML/CSS, Tailwind, Bootstrap. Backend: Node.js, Express, REST APIs, JWT auth. Databases: MongoDB, MySQL. AI (learning): Python, FastAPI, Gemini API, RAG. Test and ship: Jest, Supertest, Git, GitHub Actions, Vercel, Render. Languages: Java, JavaScript, Python, C, SQL.</p></noscript>
+        </div>
+
+        <div id="education-section" class="pt-5">
+          <div class="row mb-5">
+            <div class="col-12 text-center ftco-animate">
+              <h2 class="sub-heading">Education</h2>
+              <div class="underline"></div>
+            </div>
+          </div>
+
+          <div class="row" id="education-row"></div>
+          <noscript><p>B.Tech in Computer Science and Business Systems (CSBS), Netaji Subhash Engineering College, Kolkata, 2021–2025.</p></noscript>
+
+          <div class="row justify-content-center mt-4">
+            <div class="col-md-6 text-center ftco-animate">
+              <p class="mb-0"><a href="assets/docs/sayak-pari-resume.pdf" download="Sayak-Pari-Resume.pdf" class="btn btn-primary py-4 px-5 js-resume-link">Download Resume</a></p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -499,6 +471,7 @@
               <button type="button" class="footer-share" data-action="share"><span class="icon-share-alt" aria-hidden="true"></span> <span class="footer-share-label">Share</span></button>
             </p>
             <div class="lighthouse-badges" id="lighthouse-badges" hidden></div>
+            <p class="cmdk-hint-line d-none d-lg-block mb-0 mt-3">Press <kbd class="js-mod-key">Ctrl</kbd> <kbd>K</kbd> to jump anywhere</p>
           </div>
         </div>
       </div>
