@@ -59,11 +59,16 @@
     <link href="https://fonts.googleapis.com/css?family=Poppins:400,500,600,700,800,900&amp;display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="assets/images/profile-hero.webp" type="image/webp">
 
-    <link rel="stylesheet" href="assets/vendor/css/open-iconic-bootstrap.min.css">
-    <link rel="stylesheet" href="assets/vendor/css/animate.css">
     <link rel="stylesheet" href="assets/vendor/css/owl.carousel.min.css">
     <link rel="stylesheet" href="assets/vendor/css/owl.theme.default.min.css">
-    <link rel="stylesheet" href="assets/vendor/css/icomoon.css">
+    <!-- Icons and fade-in animations are not needed for the first paint: load them without blocking it -->
+    <link rel="stylesheet" href="assets/vendor/css/open-iconic-bootstrap.min.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="assets/vendor/css/animate.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="assets/vendor/css/icomoon.css" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="assets/vendor/css/open-iconic-bootstrap.min.css">
+        <link rel="stylesheet" href="assets/vendor/css/icomoon.css">
+    </noscript>
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/custom.css">
     <link rel="stylesheet" href="assets/css/print.css" media="print">
@@ -545,7 +550,7 @@
     <div class="sp-toast" id="sp-toast" role="status" aria-live="polite" hidden></div>
 
     <!-- loader -->
-    <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00"/></svg></div>
+    <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#333333"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#ffbd39"/></svg></div>
 
     <!-- Load order matters: libraries -> your content -> render it -> template effects -> extra features -->
     <script src="assets/vendor/js/jquery.min.js" defer></script>

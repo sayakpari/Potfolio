@@ -764,3 +764,15 @@ textarea:focus-visible,
   .ftco-animate { opacity: 1 !important; visibility: visible !important; animation: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* ======================================
+   FASTER FIRST PAINT
+   Owl Carousel hides the hero until its script has run. The hero has one slide,
+   so show it straight away; Owl takes over a moment later with no visible change.
+====================================== */
+.home-slider.owl-carousel:not(.owl-loaded) { display: block; }
+.home-slider.owl-carousel:not(.owl-loaded) > .slider-item ~ .slider-item { display: none; }
+.home-slider.owl-carousel:not(.owl-loaded) .js-fullheight { height: 100vh; height: 100svh; }
+
+/* Page loader: black with a yellow spinner (was white + orange, which flashed on a black site) */
+#ftco-loader.fullscreen { background-color: #000; }

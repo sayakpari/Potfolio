@@ -116,8 +116,17 @@
       menu.classList.remove('show');
       $all('.js-fh5co-nav-toggle').forEach(function (b) { b.classList.remove('active'); b.classList.add('collapsed'); b.setAttribute('aria-expanded', 'false'); });
     }
-    var top = target.getBoundingClientRect().top + window.pageYOffset - 70;
-    window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? 'auto' : 'smooth' });
+    var where = function () { return Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - 70); };
+    window.scrollTo({ top: where(), behavior: reduceMotion ? 'auto' : 'smooth' });
+    // The template's navbar switches to "fixed" part-way down, which moves everything
+    // up by its height while we are scrolling. Correct the position once at the end.
+    var fixed = false;
+    var fix = function () {
+      if (fixed) return; fixed = true;
+      if (Math.abs(target.getBoundingClientRect().top - 70) > 4) window.scrollTo({ top: where(), behavior: 'auto' });
+    };
+    if ('onscrollend' in window) window.addEventListener('scrollend', fix, { once: true });
+    setTimeout(fix, 1600);
   }
 
   /* ---------- 1. typing animation (runs once, also in the carousel's copies) ---------- */
@@ -237,7 +246,7 @@
     dialog._ready = true;
     dialog.addEventListener('close', function () {
       var o = dialog._opener;
-      if (o && typeof o.focus === 'function' && document.contains(o)) o.focus();
+      if (o && typeof o.focus === 'function' && document.contains(o)) o.focus({ preventScroll: true });
     });
     // Click on the dark backdrop closes the dialog.
     dialog.addEventListener('click', function (e) {
@@ -567,7 +576,7 @@
     function closePanel(returnFocus) {
       panel.hidden = true;
       fab.setAttribute('aria-expanded', 'false');
-      if (returnFocus !== false) fab.focus();
+      if (returnFocus !== false) fab.focus({ preventScroll: true });
     }
 
     fab.addEventListener('click', function () { if (panel.hidden) openPanel(); else closePanel(); });
@@ -610,6 +619,19 @@
       if (cached && Date.now() - cached.t < HOUR) { render(cached.data); return; }
     } catch (e) { /* storage blocked: just fetch */ }
 
+    // Ask GitHub only when the banner is about to scroll into view: visitors who never get
+    // that far cost no API calls (GitHub allows 60 an hour per visitor) and page load stays light.
+    var banner = line.closest('section') || line;
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (en) { return en.isIntersecting; })) { io.disconnect(); load(); }
+      }, { rootMargin: '800px 0px' });
+      io.observe(banner);
+    } else {
+      load();
+    }
+
+    function load() {
     var api = 'https://api.github.com/users/' + encodeURIComponent(user);
     function getJson(url) {
       return fetch(url, { headers: { Accept: 'application/vnd.github+json' } }).then(function (r) {
@@ -633,6 +655,7 @@
       try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), data: null })); } catch (e) { /* ignore */ }
       line.hidden = true;
     });
+    }
   }
 
   /* ---------- 11. contact form (Formspree) ---------- */

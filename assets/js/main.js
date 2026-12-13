@@ -184,7 +184,7 @@ if (currentYearElement) {
 								el.addClass('fadeInUp ftco-animated');
 							}
 							el.removeClass('item-animate');
-						},  k * 50, 'easeInOutExpo' );
+						},  Math.min(k, 8) * 50, 'easeInOutExpo' );   // capped: a long jump no longer queues dozens of 50ms steps
 					});
 					
 				}, 100);
