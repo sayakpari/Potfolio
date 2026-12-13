@@ -116,7 +116,7 @@ function buildResumeJson(D) {
     meta: {
       canonical: new URL('resume.json', url).href,
       version: 'v1.0.0',
-      lastModified: new Date().toISOString().slice(0, 19)
+      lastModified: new Date().toISOString().slice(0, 10)   // date only, so re-running does not change the file every time
     }
   };
   return JSON.stringify(resume, null, 2) + '\n';
