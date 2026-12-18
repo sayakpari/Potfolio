@@ -6,7 +6,7 @@
     "image": "https://sayakpari.github.io/Potfolio/assets/images/profile-hero.png",
     "email": "sayakpari@gmail.com",
     "url": "https://sayakpari.github.io/Potfolio/",
-    "summary": "Software Developer | MERN Stack & AI. 2 completed full-stack MERN projects, 1 AI project in progress. 132 automated tests written for Smart Campus. Secure APIs: JWT with refresh tokens, role-based access, rate limiting. Immediate joiner, open to relocate anywhere in India.",
+    "summary": "Software Developer | MERN Stack & AI. 3 completed full-stack MERN projects, 2 AI projects in progress. 500+ automated tests across Nestville, Smart Campus and AI Invoice Manager. Secure APIs: JWT with refresh tokens, role-based access, rate limiting. Immediate joiner, open to relocate anywhere in India.",
     "location": {
       "city": "Hyderabad",
       "region": "Telangana",
@@ -56,6 +56,7 @@
       "keywords": [
         "Java",
         "JavaScript",
+        "TypeScript",
         "Python (learning)",
         "C",
         "SQL"
@@ -89,6 +90,7 @@
         "Gemini API (learning)",
         "RAG",
         "Jest",
+        "Playwright",
         "Git",
         "GitHub Actions",
         "Vercel",
@@ -108,6 +110,46 @@
   ],
   "projects": [
     {
+      "name": "Nestville",
+      "description": "A broker-free accommodation finder: students and working professionals find a mess, PG or flat near their college or office, compare the real monthly cost and sign a digital agreement. Status: Completed.",
+      "highlights": [
+        "Search by distance, all-in monthly cost, food, safety and amenities, in list and map views",
+        "Listing pages with cost breakdown, commute estimate and 360° room views",
+        "Owner listing wizard, enquiries, digital agreements with PDF, and an admin approval panel",
+        "Rotating refresh tokens, rate limiting and input validation shared by web app and API",
+        "130+ automated tests plus Playwright end-to-end and accessibility checks in GitHub Actions"
+      ],
+      "keywords": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Tailwind CSS"
+      ],
+      "url": "https://github.com/sayakpari/Nestville"
+    },
+    {
+      "name": "AI Invoice Manager",
+      "description": "An AI-powered invoice platform for Indian small businesses: upload supplier invoices, extract data with AI, check GST and track payments. Status: In Progress.",
+      "highlights": [
+        "AI extraction pipeline: Gemini vision, PDF text parsing, OCR fallback",
+        "GST arithmetic, GSTIN checks, duplicate detection, payment tracking",
+        "Chat assistant that answers questions from invoice data (hybrid RAG)",
+        "243 automated tests across the API, AI service and frontend",
+        "Backend API and Python AI service built and tested; React sign-in done, feature pages in progress"
+      ],
+      "keywords": [
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Python",
+        "FastAPI",
+        "Gemini"
+      ]
+    },
+    {
       "name": "JobTrack",
       "description": "A full-stack MERN application to track and manage job applications. Status: Completed.",
       "highlights": [
@@ -125,7 +167,7 @@
         "MongoDB Atlas",
         "Tailwind CSS"
       ],
-      "url": "https://github.com/sayakpari/JobTrack"
+      "url": "https://jobtrack-nine-iota.vercel.app"
     },
     {
       "name": "Smart Campus",
@@ -146,28 +188,27 @@
       ]
     },
     {
-      "name": "AI Invoice Manager",
-      "description": "An AI-powered invoice platform for Indian small businesses: upload supplier invoices, extract data with AI, check GST and track payments. Status: In Progress.",
+      "name": "SkillMatch AI",
+      "description": "A resume-to-job matching platform designed to explain every result: matched skills, gaps and what to learn next. Status: In Progress.",
       "highlights": [
-        "AI extraction pipeline: Gemini vision, PDF text parsing, OCR fallback",
-        "GST arithmetic, GSTIN checks, duplicate detection, payment tracking",
-        "Chat assistant that answers questions from invoice data (hybrid RAG)",
-        "Backend API and Python AI service built and tested; React frontend in progress"
+        "Built so far: accounts, sessions, protected pages and the app shell",
+        "Argon2id password hashing and single-use rotating refresh tokens that detect replay",
+        "Rate limits per IP and per account, and a start-up check that refuses unsafe settings",
+        "110 automated tests passing",
+        "Planned next: resume parsing, job description analysis and the matching engine"
       ],
       "keywords": [
         "React",
-        "Node.js",
-        "Express",
-        "MongoDB",
+        "Tailwind CSS",
         "Python",
         "FastAPI",
-        "Gemini"
+        "MongoDB"
       ]
     }
   ],
   "meta": {
     "canonical": "https://sayakpari.github.io/Potfolio/resume.json",
     "version": "v1.0.0",
-    "lastModified": "2026-12-13"
+    "lastModified": "2026-12-18"
   }
 }

@@ -504,7 +504,10 @@ textarea:focus-visible,
 .case-study dd { margin: 0 0 10px; font-size: 15px; }
 .project-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .project-buttons .btn { margin: 0; }
+.project-label { display: block; margin: -2px 0 10px; color: rgba(255, 255, 255, .65); font-size: 14px; font-style: italic; }
 .project-note { margin-top: 16px; font-style: italic; }
+/* Filtered-out cards: .d-none must beat the card's .d-flex (both are !important in Bootstrap). */
+.project-col.d-none { display: none !important; }
 .content-error {
   padding: 16px;
   border: 1px solid var(--yellow);

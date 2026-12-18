@@ -323,6 +323,7 @@
         has(p.screenshot) ? el('img', { class: 'project-shot', src: p.screenshot, alt: p.title + ' screenshot', loading: 'lazy', width: '800', height: '500' }) : null,
         has(p.status) ? el('span', { class: 'date', text: p.status }) : null,
         el('h2', { text: p.title }),
+        has(p.label) ? el('span', { class: 'project-label', text: p.label }) : null,
         has(p.tech) ? el('span', { class: 'position', text: p.tech.filter(has).join(' · ') }) : null,
         arch,
         buttons.length ? el('p', { class: 'project-buttons mb-0' }, buttons) : null,

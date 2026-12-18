@@ -26,8 +26,8 @@ window.SITE_DATA = {
     aboutImage: "assets/images/profile-about.png",
     lookingFor: ["Software Engineer", "Full Stack Developer", "MERN Stack Developer", "Associate Software Engineer", "Graduate Engineer Trainee"],
     highlights: [
-      "2 completed full-stack MERN projects, 1 AI project in progress",
-      "132 automated tests written for Smart Campus",
+      "3 completed full-stack MERN projects, 2 AI projects in progress",
+      "500+ automated tests across Nestville, Smart Campus and AI Invoice Manager",
       "Secure APIs: JWT with refresh tokens, role-based access, rate limiting",
       "Immediate joiner, open to relocate anywhere in India"
     ],
@@ -48,20 +48,20 @@ window.SITE_DATA = {
     { when: "2021", title: "Started B.Tech CSBS", text: "Netaji Subhash Engineering College, Kolkata" },
     { when: "2024", title: "First web projects", text: "HTML, CSS and JavaScript apps" },
     { when: "2025", title: "Graduated", text: "B.Tech in Computer Science and Business Systems" },
-    { when: "2026", title: "Full-stack MERN", text: "Built JobTrack and Smart Campus" },
-    { when: "Now",  title: "AI Invoice Manager", text: "Python, FastAPI, Gemini and RAG", current: true }
+    { when: "2026", title: "Full-stack MERN", text: "Built JobTrack and Smart Campus, rebuilt Nestville" },
+    { when: "Now",  title: "AI Invoice Manager", text: "Python, FastAPI, Gemini and RAG, plus SkillMatch AI", current: true }
   ],
 
   // SKILLS: one row per group. learning: true = small yellow "Learning" tag.
   skillGroups: [
     { group: "Languages", items: [
-      {name:"Java"}, {name:"JavaScript"}, {name:"Python", learning:true}, {name:"C"}, {name:"SQL"} ] },
+      {name:"Java"}, {name:"JavaScript"}, {name:"TypeScript"}, {name:"Python", learning:true}, {name:"C"}, {name:"SQL"} ] },
     { group: "Frontend", items: [
       {name:"React"}, {name:"Vite"}, {name:"HTML/CSS"}, {name:"Tailwind"}, {name:"Bootstrap"} ] },
     { group: "Backend & databases", items: [
       {name:"Node.js"}, {name:"Express"}, {name:"REST APIs"}, {name:"JWT"}, {name:"MongoDB"}, {name:"MySQL"}, {name:"FastAPI", learning:true} ] },
     { group: "AI, testing & tools", items: [
-      {name:"Gemini API", learning:true}, {name:"RAG"}, {name:"Jest"}, {name:"Git"}, {name:"GitHub Actions"}, {name:"Vercel"}, {name:"Render"} ] }
+      {name:"Gemini API", learning:true}, {name:"RAG"}, {name:"Jest"}, {name:"Playwright"}, {name:"Git"}, {name:"GitHub Actions"}, {name:"Vercel"}, {name:"Render"} ] }
   ],
   fundamentals: ["OOP", "DSA", "DBMS", "Computer Networks", "Operating Systems"],
 
@@ -75,12 +75,54 @@ window.SITE_DATA = {
     title: "AI Invoice Manager",
     tech: ["FastAPI", "RAG", "Gemini API"],
     progress: 65,
-    note: "Backend and AI service done · React frontend in progress"
+    note: "Backend and AI service built and tested · React sign-in done, feature pages next"
   },
 
   // PROJECTS. tags: "mern" and/or "ai" (filter buttons).
+  // label = small grey text under the title (optional).
   // FEATURES: architecture = diagram on the card; demoVideo = "Watch demo" button; screenshot, live, github = shown when set.
   projects: [
+    {
+      title: "Nestville", label: "Final-year project", status: "Completed", tags: ["mern"],
+      tech: ["React", "TypeScript", "Node.js", "Express", "MongoDB", "Tailwind CSS"],
+      summary: "A broker-free accommodation finder: students and working professionals find a mess, PG or flat near their college or office, compare the real monthly cost and sign a digital agreement.",
+      points: [
+        "Search by distance, all-in monthly cost, food, safety and amenities, in list and map views",
+        "Listing pages with cost breakdown, commute estimate and 360° room views",
+        "Owner listing wizard, enquiries, digital agreements with PDF, and an admin approval panel",
+        "Rotating refresh tokens, rate limiting and input validation shared by web app and API",
+        "130+ automated tests plus Playwright end-to-end and accessibility checks in GitHub Actions"
+      ],
+      caseStudy: {
+        problem: "Students struggle to find rooms near college without brokers or hidden costs.",
+        challenge: "Stopping two tenants from booking the same last bed, solved with an atomic update at the final signature.",
+        learned: "Geospatial search in MongoDB and sharing one set of validation rules across a TypeScript monorepo."
+      },
+      architecture: ["React + TypeScript", "Express API (Render)", "MongoDB Atlas"],
+      screenshot: "assets/images/projects/nestville.webp", live: "",
+      github: "https://github.com/sayakpari/Nestville",
+      demoVideo: "", note: "Final-year team project, later rebuilt by me as a full-stack app."
+    },
+    {
+      title: "AI Invoice Manager", status: "In Progress", tags: ["ai", "mern"],
+      tech: ["React", "Node.js", "Express", "MongoDB", "Python", "FastAPI", "Gemini"],
+      summary: "An AI-powered invoice platform for Indian small businesses: upload supplier invoices, extract data with AI, check GST and track payments.",
+      points: [
+        "AI extraction pipeline: Gemini vision, PDF text parsing, OCR fallback",
+        "GST arithmetic, GSTIN checks, duplicate detection, payment tracking",
+        "Chat assistant that answers questions from invoice data (hybrid RAG)",
+        "243 automated tests across the API, AI service and frontend",
+        "Backend API and Python AI service built and tested; React sign-in done, feature pages in progress"
+      ],
+      caseStudy: {
+        problem: "Small businesses type supplier invoices by hand and miss GST errors.",
+        challenge: "Getting reliable data out of messy scanned invoices.",
+        learned: "Combining Gemini vision, PDF parsing and OCR with a fallback chain."
+      },
+      architecture: ["React", "Express API", "MongoDB", "FastAPI + Gemini (AI service)"],
+      screenshot: "", live: "", github: "", demoVideo: "",
+      note: "Source code coming soon."
+    },
     {
       title: "JobTrack", status: "Completed", tags: ["mern"],
       tech: ["React", "Vite", "Node.js", "Express", "MongoDB Atlas", "Tailwind CSS"],
@@ -98,7 +140,7 @@ window.SITE_DATA = {
         learned: "Writing automated API tests with Jest and Supertest."
       },
       architecture: ["React (Vercel)", "Express API (Render)", "MongoDB Atlas"],
-      screenshot: "", live: "",
+      screenshot: "assets/images/projects/jobtrack.webp", live: "https://jobtrack-nine-iota.vercel.app",
       github: "https://github.com/sayakpari/JobTrack",
       demoVideo: "", note: ""
     },
@@ -123,23 +165,24 @@ window.SITE_DATA = {
       note: "Source code and live demo coming soon."
     },
     {
-      title: "AI Invoice Manager", status: "In Progress", tags: ["ai", "mern"],
-      tech: ["React", "Node.js", "Express", "MongoDB", "Python", "FastAPI", "Gemini"],
-      summary: "An AI-powered invoice platform for Indian small businesses: upload supplier invoices, extract data with AI, check GST and track payments.",
+      title: "SkillMatch AI", status: "In Progress", tags: ["ai"],
+      tech: ["React", "Tailwind CSS", "Python", "FastAPI", "MongoDB"],
+      summary: "A resume-to-job matching platform designed to explain every result: matched skills, gaps and what to learn next.",
       points: [
-        "AI extraction pipeline: Gemini vision, PDF text parsing, OCR fallback",
-        "GST arithmetic, GSTIN checks, duplicate detection, payment tracking",
-        "Chat assistant that answers questions from invoice data (hybrid RAG)",
-        "Backend API and Python AI service built and tested; React frontend in progress"
+        "Built so far: accounts, sessions, protected pages and the app shell",
+        "Argon2id password hashing and single-use rotating refresh tokens that detect replay",
+        "Rate limits per IP and per account, and a start-up check that refuses unsafe settings",
+        "110 automated tests passing",
+        "Planned next: resume parsing, job description analysis and the matching engine"
       ],
       caseStudy: {
-        problem: "Small businesses type supplier invoices by hand and miss GST errors.",
-        challenge: "Getting reliable data out of messy scanned invoices.",
-        learned: "Combining Gemini vision, PDF parsing and OCR with a fallback chain."
+        problem: "Applicants rarely learn why their resume does or does not fit a job.",
+        challenge: "Keeping sign-in safe when two browser tabs renew the session at once.",
+        learned: "Designing secure authentication in Python with FastAPI."
       },
-      architecture: ["React", "Express API", "MongoDB", "FastAPI + Gemini (AI service)"],
+      architecture: ["React", "FastAPI", "MongoDB"],
       screenshot: "", live: "", github: "", demoVideo: "",
-      note: "Source code coming soon."
+      note: "Early stage: the foundation is built and the matching features are planned."
     }
   ],
 
