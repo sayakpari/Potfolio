@@ -17,7 +17,7 @@ Personal portfolio website of **Sayak Pari**, Software Developer (MERN Stack & A
 - **Command menu**: `Ctrl K` (or `⌘ K` on a Mac) or `/` to jump to any section or action
 - **Quick answers**: the "Ask about me" button answers common questions (projects, availability,
   tech stack, contact) from the page's own data. It is keyword matching, not AI.
-- Projects with filters (All / MERN / AI), "Read more" details, architecture flow and a short case study
+- Projects with filters (All / MERN / AI / Python), "Read more" details, architecture flow and a short case study
 - Skills grouped by area, with where each one was used
 - Download the resume (PDF), save the contact card (vCard), copy the email with one click
 - QR code to open the site on a phone, Share button (native share on phones, copy link elsewhere)

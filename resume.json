@@ -6,7 +6,7 @@
     "image": "https://sayakpari.github.io/Potfolio/assets/images/profile-hero.png",
     "email": "sayakpari@gmail.com",
     "url": "https://sayakpari.github.io/Potfolio/",
-    "summary": "Software Developer | MERN Stack & AI. 3 completed full-stack MERN projects, 2 AI projects in progress. 500+ automated tests across Nestville, Smart Campus and AI Invoice Manager. Secure APIs: JWT with refresh tokens, role-based access, rate limiting. Immediate joiner, open to relocate anywhere in India.",
+    "summary": "Software Developer | MERN Stack & AI. 3 completed full-stack MERN projects, 3 AI projects in progress. 500+ automated tests across Nestville, Smart Campus and AI Invoice Manager. Secure APIs: JWT with refresh tokens, role-based access, rate limiting. Immediate joiner, open to relocate anywhere in India.",
     "location": {
       "city": "Hyderabad",
       "region": "Telangana",
@@ -89,6 +89,7 @@
       "keywords": [
         "Gemini API (learning)",
         "RAG",
+        "LangGraph (learning)",
         "Jest",
         "Playwright",
         "Git",
@@ -127,27 +128,7 @@
         "MongoDB",
         "Tailwind CSS"
       ],
-      "url": "https://github.com/sayakpari/Nestville"
-    },
-    {
-      "name": "AI Invoice Manager",
-      "description": "An AI-powered invoice platform for Indian small businesses: upload supplier invoices, extract data with AI, check GST and track payments. Status: In Progress.",
-      "highlights": [
-        "AI extraction pipeline: Gemini vision, PDF text parsing, OCR fallback",
-        "GST arithmetic, GSTIN checks, duplicate detection, payment tracking",
-        "Chat assistant that answers questions from invoice data (hybrid RAG)",
-        "243 automated tests across the API, AI service and frontend",
-        "Backend API and Python AI service built and tested; React sign-in done, feature pages in progress"
-      ],
-      "keywords": [
-        "React",
-        "Node.js",
-        "Express",
-        "MongoDB",
-        "Python",
-        "FastAPI",
-        "Gemini"
-      ]
+      "url": "https://nestville-ruby.vercel.app"
     },
     {
       "name": "JobTrack",
@@ -168,6 +149,45 @@
         "Tailwind CSS"
       ],
       "url": "https://jobtrack-nine-iota.vercel.app"
+    },
+    {
+      "name": "PR Sentinel",
+      "description": "An AI code reviewer for Python pull requests on GitHub. It checks every AI finding against the real code change before showing it. Status: In Progress.",
+      "highlights": [
+        "Finds bugs and security problems in GitHub pull requests",
+        "Rejects an AI finding if the code it quotes is not in the real change",
+        "Optional security and bug agents that run in parallel with LangGraph",
+        "Daily spending limit checked before any AI call",
+        "287 automated tests, with CI on GitHub Actions"
+      ],
+      "keywords": [
+        "Python",
+        "FastAPI",
+        "LangGraph",
+        "SQLite",
+        "Docker"
+      ],
+      "url": "https://github.com/sayakpari/pr-sentinel"
+    },
+    {
+      "name": "AI Invoice Manager",
+      "description": "An AI-powered invoice platform for Indian small businesses: upload supplier invoices, extract data with AI, check GST and track payments. Status: In Progress.",
+      "highlights": [
+        "AI extraction pipeline: Gemini vision, PDF text parsing, OCR fallback",
+        "GST arithmetic, GSTIN checks, duplicate detection, payment tracking",
+        "Chat assistant that answers questions from invoice data (hybrid RAG)",
+        "243 automated tests across the API, AI service and frontend",
+        "Backend API and Python AI service built and tested; React sign-in done, feature pages in progress"
+      ],
+      "keywords": [
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Python",
+        "FastAPI",
+        "Gemini"
+      ]
     },
     {
       "name": "Smart Campus",
@@ -209,6 +229,6 @@
   "meta": {
     "canonical": "https://sayakpari.github.io/Potfolio/resume.json",
     "version": "v1.0.0",
-    "lastModified": "2026-12-18"
+    "lastModified": "2026-12-27"
   }
 }
