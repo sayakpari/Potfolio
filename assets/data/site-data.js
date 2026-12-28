@@ -173,16 +173,16 @@ window.SITE_DATA = {
         "Secure login with JWT, rotating refresh tokens and rate limiting",
         "Departments, courses, enrollment, attendance, exams and results",
         "Announcements, notifications and CSV reports",
-        "115 backend + 17 frontend automated tests"
+        "200+ automated tests"
       ],
       caseStudy: {
         problem: "One portal for three roles with very different permissions.",
         challenge: "Rotating refresh tokens safely without logging users out.",
-        learned: "Role-based access control and testing at scale (132 tests)."
+        learned: "Role-based access control and testing at scale (200+ tests)."
       },
       architecture: ["React", "Express API (JWT auth)", "MongoDB"],
-      screenshot: "", live: "", github: "", demoVideo: "",
-      note: "Source code and live demo coming soon."
+      screenshot: "", live: "https://smart-campus-kappa-lemon.vercel.app", github: "https://github.com/sayakpari/smart-campus", demoVideo: "",
+      note: ""
     },
     {
       title: "SkillMatch AI", status: "In Progress", tags: ["ai"],

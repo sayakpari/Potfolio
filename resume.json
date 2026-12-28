@@ -197,7 +197,7 @@
         "Secure login with JWT, rotating refresh tokens and rate limiting",
         "Departments, courses, enrollment, attendance, exams and results",
         "Announcements, notifications and CSV reports",
-        "115 backend + 17 frontend automated tests"
+        "200+ automated tests"
       ],
       "keywords": [
         "React",
@@ -205,7 +205,8 @@
         "Express",
         "MongoDB",
         "JWT"
-      ]
+      ],
+      "url": "https://smart-campus-kappa-lemon.vercel.app"
     },
     {
       "name": "SkillMatch AI",
@@ -229,6 +230,6 @@
   "meta": {
     "canonical": "https://sayakpari.github.io/Potfolio/resume.json",
     "version": "v1.0.0",
-    "lastModified": "2026-12-27"
+    "lastModified": "2026-12-28"
   }
 }
