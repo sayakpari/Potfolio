@@ -118,7 +118,7 @@ Each button only appears when its link is filled in. If a project is now public,
 ### Mark a project as Completed
 
 ```js
-title: "AI Invoice Manager", status: "Completed", ...
+title: "AI Invoice Management", status: "Completed", ...
 ```
 
 Also update the matching texts elsewhere in the file if they mention it:
@@ -353,7 +353,7 @@ In a terminal in the project folder:
 
 ```
 git add .
-git commit -m "content: add AI Invoice Manager live demo"
+git commit -m "content: add AI Invoice Management live demo"
 git push
 ```
 

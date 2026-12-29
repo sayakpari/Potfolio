@@ -6,7 +6,7 @@
     "image": "https://sayakpari.github.io/Potfolio/assets/images/profile-hero.png",
     "email": "sayakpari@gmail.com",
     "url": "https://sayakpari.github.io/Potfolio/",
-    "summary": "Software Developer | MERN Stack & AI. 3 completed full-stack MERN projects, 3 AI projects in progress. 500+ automated tests across Nestville, Smart Campus and AI Invoice Manager. Secure APIs: JWT with refresh tokens, role-based access, rate limiting. Immediate joiner, open to relocate anywhere in India.",
+    "summary": "Software Developer | MERN Stack & AI. 4 completed full-stack projects, 2 AI projects in progress. 750+ automated tests across Nestville, Smart Campus and AI Invoice Management. Secure APIs: JWT with refresh tokens, role-based access, rate limiting. Immediate joiner, open to relocate anywhere in India.",
     "location": {
       "city": "Hyderabad",
       "region": "Telangana",
@@ -131,6 +131,29 @@
       "url": "https://nestville-ruby.vercel.app"
     },
     {
+      "name": "AI Invoice Management",
+      "description": "An AI-powered platform for Indian small businesses: upload supplier invoices, extract the data with AI, check GST and track payments. Status: Completed.",
+      "highlights": [
+        "Gemini reads PDF and photo invoices, with a review screen to correct and verify every field",
+        "Checks GST arithmetic, CGST/SGST vs IGST and GSTIN format, and warns about duplicate bills",
+        "Dashboard with monthly GST, outstanding and overdue amounts, payment tracking and Excel export",
+        "AI assistant answers questions about invoices using exact figures from the database",
+        "455 automated tests across the API, AI service and frontend, run on GitHub Actions"
+      ],
+      "keywords": [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Python",
+        "FastAPI",
+        "Gemini"
+      ],
+      "url": "https://ai-invoice-management-six.vercel.app"
+    },
+    {
       "name": "JobTrack",
       "description": "A full-stack MERN application to track and manage job applications. Status: Completed.",
       "highlights": [
@@ -168,26 +191,6 @@
         "Docker"
       ],
       "url": "https://github.com/sayakpari/pr-sentinel"
-    },
-    {
-      "name": "AI Invoice Manager",
-      "description": "An AI-powered invoice platform for Indian small businesses: upload supplier invoices, extract data with AI, check GST and track payments. Status: In Progress.",
-      "highlights": [
-        "AI extraction pipeline: Gemini vision, PDF text parsing, OCR fallback",
-        "GST arithmetic, GSTIN checks, duplicate detection, payment tracking",
-        "Chat assistant that answers questions from invoice data (hybrid RAG)",
-        "243 automated tests across the API, AI service and frontend",
-        "Backend API and Python AI service built and tested; React sign-in done, feature pages in progress"
-      ],
-      "keywords": [
-        "React",
-        "Node.js",
-        "Express",
-        "MongoDB",
-        "Python",
-        "FastAPI",
-        "Gemini"
-      ]
     },
     {
       "name": "Smart Campus",
@@ -230,6 +233,6 @@
   "meta": {
     "canonical": "https://sayakpari.github.io/Potfolio/resume.json",
     "version": "v1.0.0",
-    "lastModified": "2026-12-28"
+    "lastModified": "2026-12-29"
   }
 }
