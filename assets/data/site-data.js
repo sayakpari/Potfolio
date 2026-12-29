@@ -120,8 +120,8 @@ window.SITE_DATA = {
         learned: "Connecting a Node.js API to a Python AI service, and taking figures from the database instead of the language model."
       },
       architecture: ["React", "Express API", "MongoDB", "FastAPI + Gemini (AI service)"],
-      screenshot: "", live: "https://ai-invoice-management-six.vercel.app", github: "https://github.com/sayakpari/ai-invoice-management", demoVideo: "",
-      note: ""
+      screenshot: "assets/images/projects/ai-invoice-management.webp", live: "https://ai-invoice-management-six.vercel.app", github: "https://github.com/sayakpari/ai-invoice-management", demoVideo: "",
+      note: "Click Try the demo to explore with sample data."
     },
     {
       title: "JobTrack", status: "Completed", tags: ["mern"],
