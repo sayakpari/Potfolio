@@ -181,8 +181,8 @@ window.SITE_DATA = {
         learned: "Role-based access control and testing at scale (200+ tests)."
       },
       architecture: ["React", "Express API (JWT auth)", "MongoDB"],
-      screenshot: "", live: "https://smart-campus-kappa-lemon.vercel.app", github: "https://github.com/sayakpari/smart-campus", demoVideo: "",
-      note: ""
+      screenshot: "assets/images/projects/smart-campus.webp", live: "https://smart-campus-kappa-lemon.vercel.app", github: "https://github.com/sayakpari/smart-campus", demoVideo: "",
+      note: "Demo teacher and student logins are on the sign-in page."
     },
     {
       title: "SkillMatch AI", status: "In Progress", tags: ["ai"],
